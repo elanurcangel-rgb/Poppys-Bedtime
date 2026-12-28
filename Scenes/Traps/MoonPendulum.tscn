@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Traps/MoonPendulum.gd" id="1_8ppr2"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Traps/moon_pendulum.png" id="2_ra4ls"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_talc0"]
+radius = 24.0
+
+[node name="MoonPendulum" type="Node2D" unique_id=1754019604]
+script = ExtResource("1_8ppr2")
+
+[node name="Arm" type="Node2D" parent="." unique_id=1245653242]
+
+[node name="Rope" type="Line2D" parent="Arm" unique_id=1341392127]
+points = PackedVector2Array(0, 0, 0, 182)
+width = 2.6
+default_color = Color(0.5568628, 0.54901963, 0.5764706, 1)
+antialiased = true
+
+[node name="Weight" type="Area2D" parent="Arm" unique_id=932134474 groups=["Traps"]]
+position = Vector2(0, 220)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Arm/Weight" unique_id=1444363100]
+position = Vector2(2, 2)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("2_ra4ls")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm/Weight" unique_id=1439828024]
+position = Vector2(-4, 6)
+shape = SubResource("CircleShape2D_talc0")

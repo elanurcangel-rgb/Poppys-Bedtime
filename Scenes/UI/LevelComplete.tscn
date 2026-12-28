@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/LevelComplete.gd" id="1_n8uhu"]
+[ext_resource type="Script" path="res://Scripts/UI/InkPanel.gd" id="2_cymvx"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Collectibles/teddy.png" id="3_70bho"]
+[ext_resource type="Script" path="res://Scripts/UI/InkButton.gd" id="4_t4f3h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gxma"]
+content_margin_left = 48.0
+content_margin_top = 36.0
+content_margin_right = 48.0
+content_margin_bottom = 36.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdhkt"]
+atlas = ExtResource("3_70bho")
+region = Rect2(792, 0, 198, 216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmntp"]
+atlas = ExtResource("3_70bho")
+region = Rect2(792, 0, 198, 216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uv1p"]
+atlas = ExtResource("3_70bho")
+region = Rect2(792, 0, 198, 216)
+
+[node name="LevelComplete" type="Control" unique_id=1840389677]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_n8uhu")
+first_focus = NodePath("Center/Panel/Content/Next")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=511624804]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.018, 0.025, 0.7)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=258120912]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=837863573]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_5gxma")
+script = ExtResource("2_cymvx")
+padding = Vector2(48, 36)
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel" unique_id=786576704]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Teddies3" type="HBoxContainer" parent="Center/Panel/Content" unique_id=1313461819]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Teddy0" type="TextureRect" parent="Center/Panel/Content/Teddies3" unique_id=1124856423]
+custom_minimum_size = Vector2(62, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_vdhkt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Teddy1" type="TextureRect" parent="Center/Panel/Content/Teddies3" unique_id=819818541]
+custom_minimum_size = Vector2(62, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_rmntp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Teddy2" type="TextureRect" parent="Center/Panel/Content/Teddies3" unique_id=306964999]
+custom_minimum_size = Vector2(62, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_1uv1p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Over" type="Label" parent="Center/Panel/Content" unique_id=2138427851]
+layout_mode = 2
+theme_type_variation = &"Overline"
+text = "BÖLÜM TAMAMLANDI"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Center/Panel/Content" unique_id=18951339]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Rüyaya Giriş"
+horizontal_alignment = 1
+
+[node name="Stats" type="HBoxContainer" parent="Center/Panel/Content" unique_id=876732935]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Teddies" type="Label" parent="Center/Panel/Content/Stats" unique_id=1294066748]
+unique_name_in_owner = true
+layout_mode = 2
+text = "8 / 8 ayıcık"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Center/Panel/Content/Stats" unique_id=1162215983]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Süre  1:20"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="Center/Panel/Content" unique_id=1799804427]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="Next" type="Button" parent="Center/Panel/Content" unique_id=533324974]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Sonraki Rüya"
+script = ExtResource("4_t4f3h")
+rank = 0
+
+[node name="Replay" type="Button" parent="Center/Panel/Content" unique_id=859557595]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Tekrar Oyna"
+script = ExtResource("4_t4f3h")
+
+[node name="Menu" type="Button" parent="Center/Panel/Content" unique_id=1200543304]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Ana Menü"
+script = ExtResource("4_t4f3h")
+rank = 2

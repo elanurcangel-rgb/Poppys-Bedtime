@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sml3i"]
+size = Vector2(192, 60)
+
+[node name="ThornPit" type="Area2D" unique_id=795235277 groups=["Traps"]]
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1475088035]
+shape = SubResource("RectangleShape2D_sml3i")

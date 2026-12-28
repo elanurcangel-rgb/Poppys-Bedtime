@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Traps/FallingPillow.gd" id="1_f0ytx"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Traps/falling_pillow.png" id="2_yl1ps"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbkce"]
+size = Vector2(78, 46)
+
+[sub_resource type="Curve" id="Curve_rjk25"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="FallingPillow" type="Area2D" unique_id=910857685 groups=["Traps"]]
+collision_mask = 0
+script = ExtResource("1_f0ytx")
+
+[node name="Body" type="Node2D" parent="." unique_id=679847977]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1157601438]
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("2_yl1ps")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=456083766]
+shape = SubResource("RectangleShape2D_rbkce")
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1408298969]
+emitting = false
+amount = 12
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 85.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 30.0
+initial_velocity_max = 130.0
+scale_amount_min = 2.5
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_rjk25")
+color = Color(0.69411767, 0.6784314, 0.654902, 1)

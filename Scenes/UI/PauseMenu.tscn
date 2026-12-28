@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/PauseMenu.gd" id="1_2bpff"]
+[ext_resource type="Script" path="res://Scripts/UI/InkPanel.gd" id="2_8hc20"]
+[ext_resource type="Script" path="res://Scripts/UI/InkButton.gd" id="3_gdh0q"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/SettingsPanel.tscn" id="4_djuuc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_85qas"]
+content_margin_left = 48.0
+content_margin_top = 36.0
+content_margin_right = 48.0
+content_margin_bottom = 36.0
+
+[node name="PauseMenu" type="Control" unique_id=560123939]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_2bpff")
+first_focus = NodePath("Center/Panel/Content/Resume")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1752198608]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.018, 0.025, 0.72)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=27615225]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1572604107]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_85qas")
+script = ExtResource("2_8hc20")
+padding = Vector2(48, 36)
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel" unique_id=1670761995]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Panel/Content" unique_id=820198099]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Kısa bir mola"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="Center/Panel/Content" unique_id=461286219]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="Center/Panel/Content" unique_id=984524673]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Devam Et"
+script = ExtResource("3_gdh0q")
+rank = 0
+
+[node name="Restart" type="Button" parent="Center/Panel/Content" unique_id=1478131742]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Baştan Başla"
+script = ExtResource("3_gdh0q")
+
+[node name="SettingsButton" type="Button" parent="Center/Panel/Content" unique_id=1082928429]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Ayarlar"
+script = ExtResource("3_gdh0q")
+
+[node name="Levels" type="Button" parent="Center/Panel/Content" unique_id=156417691]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Bölümler"
+script = ExtResource("3_gdh0q")
+
+[node name="Menu" type="Button" parent="Center/Panel/Content" unique_id=2062426103]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Ana Menü"
+script = ExtResource("3_gdh0q")
+rank = 2
+
+[node name="Settings" parent="." unique_id=1045386161 instance=ExtResource("4_djuuc")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15

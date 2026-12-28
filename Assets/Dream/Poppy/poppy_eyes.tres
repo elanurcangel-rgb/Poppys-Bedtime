@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Dream/Poppy/closeup_closed.png" id="1_aio0j"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Poppy/closeup_half.png" id="2_h2u1y"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Poppy/closeup_open.png" id="3_yhffc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oudth"]
+atlas = ExtResource("1_aio0j")
+region = Rect2(200, 150, 690, 520)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lnr6"]
+atlas = ExtResource("2_h2u1y")
+region = Rect2(200, 150, 690, 520)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga8ua"]
+atlas = ExtResource("3_yhffc")
+region = Rect2(200, 150, 690, 520)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oudth")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lnr6")
+}],
+"loop": 0,
+"name": &"half",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ga8ua")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]

@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/LevelSelect.gd" id="1_sctym"]
+[ext_resource type="PackedScene" path="res://Scenes/Backgrounds/BG_Menu.tscn" id="2_ndxgi"]
+[ext_resource type="Script" path="res://Scripts/UI/LevelCard.gd" id="3_ys658"]
+[ext_resource type="Script" path="res://Scripts/UI/InkButton.gd" id="4_tsbgq"]
+
+[node name="LevelSelect" type="Control" unique_id=1895895930]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_sctym")
+
+[node name="Background" parent="." unique_id=1256225228 instance=ExtResource("2_ndxgi")]
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1453625983]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.018, 0.025, 0.45)
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=1080811153]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Title" type="Label" parent="Content" unique_id=1114816453]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Hangi rüya?"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Content" unique_id=1460486612]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Level1" type="Button" parent="Content/Cards" unique_id=1352776752]
+custom_minimum_size = Vector2(196, 232)
+layout_mode = 2
+script = ExtResource("3_ys658")
+
+[node name="Level2" type="Button" parent="Content/Cards" unique_id=1149849329]
+custom_minimum_size = Vector2(196, 232)
+layout_mode = 2
+script = ExtResource("3_ys658")
+level = 2
+
+[node name="Level3" type="Button" parent="Content/Cards" unique_id=532496582]
+custom_minimum_size = Vector2(196, 232)
+layout_mode = 2
+script = ExtResource("3_ys658")
+level = 3
+
+[node name="Level4" type="Button" parent="Content/Cards" unique_id=1018239714]
+custom_minimum_size = Vector2(196, 232)
+layout_mode = 2
+script = ExtResource("3_ys658")
+level = 4
+
+[node name="Level5" type="Button" parent="Content/Cards" unique_id=892372311]
+custom_minimum_size = Vector2(196, 232)
+layout_mode = 2
+script = ExtResource("3_ys658")
+level = 5
+
+[node name="Actions" type="HBoxContainer" parent="Content" unique_id=1044147988]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Intro" type="Button" parent="Content/Actions" unique_id=356842915]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Açılışı İzle"
+script = ExtResource("4_tsbgq")
+
+[node name="Back" type="Button" parent="Content/Actions" unique_id=342669526]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Ana Menü"
+script = ExtResource("4_tsbgq")
+rank = 2

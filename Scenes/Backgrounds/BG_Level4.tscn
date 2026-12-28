@@ -1,0 +1,297 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/eye.png" id="1_0eqy1"]
+[ext_resource type="Script" path="res://Scripts/World/Sway.gd" id="2_dr8rq"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/branch.png" id="3_dwv7g"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/giant_bed.png" id="4_j5tnr"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/window.png" id="5_mk0b5"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/hand.png" id="6_12cyd"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/clock.png" id="7_xodbk"]
+
+[sub_resource type="Gradient" id="Gradient_1lusp"]
+colors = PackedColorArray(0.019607844, 0.019607844, 0.023529412, 1, 0.12156863, 0.11764706, 0.14117648, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ur84b"]
+gradient = SubResource("Gradient_1lusp")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_0rgyg"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.86)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cc5v3"]
+gradient = SubResource("Gradient_0rgyg")
+width = 256
+height = 144
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.08, 1.08)
+
+[sub_resource type="Gradient" id="Gradient_v48di"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.7882353, 0.78039217, 0.8039216, 0.09, 0.7882353, 0.78039217, 0.8039216, 0.0315, 0.7882353, 0.78039217, 0.8039216, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q131h"]
+gradient = SubResource("Gradient_v48di")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_vdai0"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.7882353, 0.78039217, 0.8039216, 0.15, 0.7882353, 0.78039217, 0.8039216, 0.0525, 0.7882353, 0.78039217, 0.8039216, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hqti0"]
+gradient = SubResource("Gradient_vdai0")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="BG_Level4" type="Node2D" unique_id=1584990301]
+
+[node name="SkyLayer" type="CanvasLayer" parent="." unique_id=1465066162]
+layer = -10
+
+[node name="Sky" type="TextureRect" parent="SkyLayer" unique_id=864343378]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_ur84b")
+expand_mode = 1
+
+[node name="Dust" type="CPUParticles2D" parent="SkyLayer" unique_id=1073514556]
+position = Vector2(640, 360)
+amount = 22
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(800, 420)
+direction = Vector2(1, -0.4)
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 16.0
+scale_amount_max = 2.4
+color = Color(0.97, 0.95, 0.93, 0.28)
+
+[node name="VignetteLayer" type="CanvasLayer" parent="." unique_id=1067072527]
+layer = 3
+
+[node name="Vignette" type="TextureRect" parent="VignetteLayer" unique_id=461214497]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_cc5v3")
+expand_mode = 1
+
+[node name="Eyes" type="Parallax2D" parent="." unique_id=1245332633]
+z_index = -40
+scroll_scale = Vector2(0.07, 0.035)
+repeat_size = Vector2(1900, 0)
+repeat_times = 3
+
+[node name="Eye0" type="Sprite2D" parent="Eyes" unique_id=1797385297]
+modulate = Color(0.4, 0.4, 0.412, 1)
+position = Vector2(150, 90)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("1_0eqy1")
+script = ExtResource("2_dr8rq")
+motion = 2
+amount = 1.0
+speed = 0.8
+
+[node name="Eye1" type="Sprite2D" parent="Eyes" unique_id=111957481]
+modulate = Color(0.4, 0.4, 0.412, 1)
+position = Vector2(470, 227)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("1_0eqy1")
+script = ExtResource("2_dr8rq")
+motion = 2
+amount = 1.0
+speed = 0.9
+phase = 1.1
+
+[node name="Eye2" type="Sprite2D" parent="Eyes" unique_id=1691491766]
+modulate = Color(0.4, 0.4, 0.412, 1)
+position = Vector2(790, 114)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("1_0eqy1")
+script = ExtResource("2_dr8rq")
+motion = 2
+amount = 1.0
+speed = 1.0
+phase = 2.2
+
+[node name="Eye3" type="Sprite2D" parent="Eyes" unique_id=1978697702]
+modulate = Color(0.4, 0.4, 0.412, 1)
+position = Vector2(1110, 251)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("1_0eqy1")
+script = ExtResource("2_dr8rq")
+motion = 2
+amount = 1.0
+speed = 1.1
+phase = 3.3000000000000003
+
+[node name="Eye4" type="Sprite2D" parent="Eyes" unique_id=437950874]
+modulate = Color(0.4, 0.4, 0.412, 1)
+position = Vector2(1430, 138)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("1_0eqy1")
+script = ExtResource("2_dr8rq")
+motion = 2
+amount = 1.0
+speed = 1.2000000000000002
+phase = 4.4
+
+[node name="Eye5" type="Sprite2D" parent="Eyes" unique_id=1014509381]
+modulate = Color(0.4, 0.4, 0.412, 1)
+position = Vector2(1750, 275)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("1_0eqy1")
+script = ExtResource("2_dr8rq")
+motion = 2
+amount = 1.0
+speed = 1.3
+phase = 5.5
+
+[node name="Far" type="Parallax2D" parent="." unique_id=1337918443]
+z_index = -34
+scroll_scale = Vector2(0.15, 0.075)
+repeat_size = Vector2(1900, 0)
+repeat_times = 3
+
+[node name="Branch" type="Sprite2D" parent="Far" unique_id=516160241]
+modulate = Color(0.38, 0.38, 0.3914, 1)
+position = Vector2(200, 420)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_dwv7g")
+
+[node name="GiantBed" type="Sprite2D" parent="Far" unique_id=138258334]
+modulate = Color(0.34, 0.34, 0.3502, 1)
+position = Vector2(800, 420)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_j5tnr")
+
+[node name="@Sprite2D@22" type="Sprite2D" parent="Far" unique_id=1308542164]
+modulate = Color(0.38, 0.38, 0.3914, 1)
+position = Vector2(1330, 400)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_dwv7g")
+flip_h = true
+
+[node name="Window" type="Sprite2D" parent="Far" unique_id=1828079812]
+modulate = Color(0.36, 0.36, 0.3708, 1)
+position = Vector2(1640, 220)
+rotation = -0.14
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_mk0b5")
+
+[node name="Fog420" type="Parallax2D" parent="." unique_id=456731046]
+z_index = -30
+scroll_scale = Vector2(0.35, 0.175)
+repeat_size = Vector2(1700, 0)
+autoscroll = Vector2(10, 0)
+repeat_times = 3
+
+[node name="Mist0" type="Sprite2D" parent="Fog420" unique_id=1495956434]
+position = Vector2(200, 420)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_q131h")
+
+[node name="Mist1" type="Sprite2D" parent="Fog420" unique_id=1912043778]
+position = Vector2(630, 460)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_q131h")
+
+[node name="Mist2" type="Sprite2D" parent="Fog420" unique_id=375843257]
+position = Vector2(1060, 420)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_q131h")
+
+[node name="Mist3" type="Sprite2D" parent="Fog420" unique_id=244054160]
+position = Vector2(1490, 460)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_q131h")
+
+[node name="Near" type="Parallax2D" parent="." unique_id=542351661]
+z_index = -26
+scroll_scale = Vector2(0.32, 0.16)
+repeat_size = Vector2(2300, 0)
+repeat_times = 3
+
+[node name="Hand" type="Sprite2D" parent="Near" unique_id=1377294602]
+modulate = Color(0.5, 0.5, 0.515, 1)
+position = Vector2(330, 560)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("6_12cyd")
+script = ExtResource("2_dr8rq")
+motion = 1
+amount = 3.0
+speed = 0.5
+
+[node name="@Sprite2D@23" type="Sprite2D" parent="Near" unique_id=988372838]
+modulate = Color(0.46, 0.46, 0.4738, 1)
+position = Vector2(1090, 590)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_12cyd")
+flip_h = true
+script = ExtResource("2_dr8rq")
+motion = 1
+amount = 3.0
+speed = 0.45
+phase = 2.0
+
+[node name="Clock" type="Sprite2D" parent="Near" unique_id=1083586706]
+modulate = Color(0.42, 0.42, 0.4326, 1)
+position = Vector2(1520, 180)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_xodbk")
+script = ExtResource("2_dr8rq")
+motion = 1
+amount = 5.0
+
+[node name="@Sprite2D@24" type="Sprite2D" parent="Near" unique_id=1840726905]
+modulate = Color(0.48, 0.48, 0.4944, 1)
+position = Vector2(1950, 575)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_12cyd")
+script = ExtResource("2_dr8rq")
+motion = 1
+amount = 4.0
+speed = 0.55
+phase = 4.0
+
+[node name="Fog590" type="Parallax2D" parent="." unique_id=1486432893]
+z_index = -22
+scroll_scale = Vector2(0.35, 0.175)
+repeat_size = Vector2(1700, 0)
+autoscroll = Vector2(-10, 0)
+repeat_times = 3
+
+[node name="Mist0" type="Sprite2D" parent="Fog590" unique_id=638371538]
+position = Vector2(200, 590)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_hqti0")
+
+[node name="Mist1" type="Sprite2D" parent="Fog590" unique_id=248992904]
+position = Vector2(630, 630)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_hqti0")
+
+[node name="Mist2" type="Sprite2D" parent="Fog590" unique_id=25099360]
+position = Vector2(1060, 590)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_hqti0")
+
+[node name="Mist3" type="Sprite2D" parent="Fog590" unique_id=1110157206]
+position = Vector2(1490, 630)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_hqti0")

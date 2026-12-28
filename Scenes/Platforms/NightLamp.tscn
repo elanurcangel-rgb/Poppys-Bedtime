@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/NightLamp.gd" id="1_4wmkt"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Platforms/night_lamp.png" id="2_6sllu"]
+
+[sub_resource type="Gradient" id="Gradient_x1tyb"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.94509804, 0.8117647, 0.42, 1, 0.94509804, 0.8117647, 0.147, 1, 0.94509804, 0.8117647, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dxtjc"]
+gradient = SubResource("Gradient_x1tyb")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eww7u"]
+size = Vector2(50, 110)
+
+[node name="NightLamp" type="Area2D" unique_id=327975418]
+script = ExtResource("1_4wmkt")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=1068798880]
+position = Vector2(0, -50)
+scale = Vector2(2.2, 2.2)
+texture = SubResource("GradientTexture2D_dxtjc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1510892215]
+position = Vector2(0, -40)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("2_6sllu")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1694387050]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_eww7u")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

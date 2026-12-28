@@ -1,0 +1,207 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://Scripts/GameLevel.gd" id="1_0xxnf"]
+[ext_resource type="PackedScene" path="res://Scenes/Backgrounds/BG_Level4.tscn" id="2_6osei"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="3_5wxui"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/player.tscn" id="4_7o14b"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Coin.tscn" id="5_qi34h"]
+[ext_resource type="TileSet" path="res://Assets/Dream/Tiles/dream_tileset.tres" id="6_nwfj5"]
+[ext_resource type="PackedScene" path="res://Scenes/Traps/ThornPit.tscn" id="7_ihdql"]
+[ext_resource type="PackedScene" path="res://Scenes/Traps/EyeTrap.tscn" id="8_hp45s"]
+[ext_resource type="PackedScene" path="res://Scenes/Traps/FallingPillow.tscn" id="9_nf53n"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Nightmare.tscn" id="10_faege"]
+[ext_resource type="PackedScene" path="res://Scenes/Traps/ShadowWraith.tscn" id="11_so7ev"]
+[ext_resource type="PackedScene" path="res://Scenes/Traps/MoonPendulum.tscn" id="12_iqmjr"]
+[ext_resource type="PackedScene" path="res://Scenes/Traps/TimedThorns.tscn" id="13_l8774"]
+[ext_resource type="PackedScene" path="res://Scenes/Platforms/SleepyCloud.tscn" id="14_r4o87"]
+[ext_resource type="PackedScene" path="res://Scenes/Platforms/NightLamp.tscn" id="15_b67o0"]
+[ext_resource type="PackedScene" path="res://Scenes/Platforms/PillowPlatform.tscn" id="16_8vp1l"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/GameUI.tscn" id="17_r48m8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_juunj"]
+size = Vector2(64, 2400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nh5sl"]
+size = Vector2(64, 2400)
+
+[node name="Level_04" type="Node2D" unique_id=1443572222]
+script = ExtResource("1_0xxnf")
+level_number = 4
+
+[node name="Background" parent="." unique_id=1584990301 instance=ExtResource("2_6osei")]
+
+[node name="LevelFinishDoor" parent="." unique_id=909303809 instance=ExtResource("3_5wxui")]
+z_index = 1
+position = Vector2(5542.4, 391)
+scale = Vector2(1.5, 1.5)
+
+[node name="Player" parent="." unique_id=1379095735 instance=ExtResource("4_7o14b")]
+z_index = 2
+position = Vector2(147.2, 444)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=6285826]
+position = Vector2(40, 20)
+limit_left = 0
+limit_right = 5696
+limit_bottom = 705
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_vertical_enabled = true
+drag_top_margin = 0.3
+drag_bottom_margin = 0.25
+
+[node name="Coins" type="Node2D" parent="." unique_id=1434135758]
+
+[node name="Coin1" parent="Coins" unique_id=979120556 instance=ExtResource("5_qi34h")]
+position = Vector2(352, 358.4)
+
+[node name="Coin2" parent="Coins" unique_id=555119512 instance=ExtResource("5_qi34h")]
+position = Vector2(992, 288)
+
+[node name="Coin3" parent="Coins" unique_id=1153201745 instance=ExtResource("5_qi34h")]
+position = Vector2(1529.6, 236.8)
+
+[node name="Coin4" parent="Coins" unique_id=201376717 instance=ExtResource("5_qi34h")]
+position = Vector2(1817.6, 224)
+
+[node name="Coin5" parent="Coins" unique_id=344669673 instance=ExtResource("5_qi34h")]
+position = Vector2(2368, 121.6)
+
+[node name="Coin6" parent="Coins" unique_id=278230991 instance=ExtResource("5_qi34h")]
+position = Vector2(3372.8, 313.6)
+
+[node name="Coin7" parent="Coins" unique_id=803540806 instance=ExtResource("5_qi34h")]
+position = Vector2(4582.4, 236.8)
+
+[node name="Coin8" parent="Coins" unique_id=1143359698 instance=ExtResource("5_qi34h")]
+position = Vector2(4832, 249.6)
+
+[node name="Level" type="Node2D" parent="." unique_id=764986051]
+
+[node name="Decor" type="TileMapLayer" parent="Level" unique_id=445618060]
+z_index = -2
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAABAAYAAAAEAAMAAAAGAAYAAAAEAAMAAAAMAAYAAAAFAAMAAAASAAYAAAAEAAMAAAAhAAUAAAAEAAMAAAAwAAUAAAAFAAMAAABCAAQAAAAEAAMAAABPAAYAAAAEAAMAAABYAAYAAAAFAAMAAAA=")
+tile_set = ExtResource("6_nwfj5")
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=1431527387]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAcAAAAEAAIAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAcAAAAEAAIAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAcAAAADAAIAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAAcAAAABAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAcAAAAEAAIAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAIAAAAFAAcAAAAEAAIAAAAFAAgAAAACAAIAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAcAAAABAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAcAAAADAAAAAAAHAAgAAAACAAAAAAAHAAkAAAACAAAAAAAHAAoAAAACAAAAAAALAAcAAAABAAEAAAALAAgAAAAAAAEAAAALAAkAAAAAAAEAAAALAAoAAAAAAAEAAAAMAAcAAAAFAAIAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAcAAAAEAAIAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAcAAAAFAAIAAAAOAAgAAAACAAIAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAcAAAABAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAACAAIAAAAPAAoAAAAAAAAAAAAQAAcAAAADAAIAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAcAAAAFAAIAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAASAAcAAAADAAIAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAATAAcAAAABAAAAAAATAAgAAAABAAIAAAATAAkAAAAAAAIAAAATAAoAAAABAAIAAAAUAAUAAAABAAEAAAAUAAYAAAAAAAEAAAAUAAcAAAAAAAAAAAAUAAgAAAAAAAAAAAAUAAkAAAACAAIAAAAUAAoAAAAAAAAAAAAVAAUAAAADAAIAAAAVAAYAAAAAAAAAAAAVAAcAAAAAAAAAAAAVAAgAAAAAAAAAAAAVAAkAAAACAAIAAAAVAAoAAAAAAAAAAAAWAAUAAAABAAAAAAAWAAYAAAAAAAAAAAAWAAcAAAAAAAAAAAAWAAgAAAABAAIAAAAWAAkAAAAAAAAAAAAWAAoAAAAAAAAAAAAXAAUAAAABAAAAAAAXAAYAAAAAAAIAAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAAAAAAXAAkAAAAAAAAAAAAXAAoAAAABAAIAAAAYAAUAAAADAAAAAAAYAAYAAAACAAAAAAAYAAcAAAACAAAAAAAYAAgAAAACAAAAAAAYAAkAAAACAAAAAAAYAAoAAAACAAAAAAAgAAYAAAABAAEAAAAgAAcAAAAAAAEAAAAgAAgAAAAAAAEAAAAgAAkAAAAAAAEAAAAgAAoAAAAAAAEAAAAhAAYAAAABAAAAAAAhAAcAAAABAAIAAAAhAAgAAAAAAAAAAAAhAAkAAAABAAIAAAAhAAoAAAAAAAAAAAAiAAYAAAAFAAIAAAAiAAcAAAAAAAAAAAAiAAgAAAAAAAAAAAAiAAkAAAAAAAAAAAAiAAoAAAAAAAAAAAAjAAYAAAABAAAAAAAjAAcAAAABAAIAAAAjAAgAAAAAAAAAAAAjAAkAAAAAAAAAAAAjAAoAAAACAAIAAAAkAAYAAAABAAAAAAAkAAcAAAAAAAIAAAAkAAgAAAAAAAAAAAAkAAkAAAAAAAAAAAAkAAoAAAAAAAAAAAAlAAYAAAABAAAAAAAlAAcAAAACAAIAAAAlAAgAAAAAAAAAAAAlAAkAAAAAAAAAAAAlAAoAAAAAAAAAAAAmAAYAAAAFAAIAAAAmAAcAAAAAAAAAAAAmAAgAAAACAAIAAAAmAAkAAAAAAAAAAAAmAAoAAAAAAAAAAAAnAAYAAAAFAAIAAAAnAAcAAAAAAAAAAAAnAAgAAAAAAAAAAAAnAAkAAAACAAIAAAAnAAoAAAAAAAAAAAAoAAYAAAADAAIAAAAoAAcAAAAAAAAAAAAoAAgAAAACAAIAAAAoAAkAAAAAAAAAAAAoAAoAAAAAAAAAAAApAAYAAAADAAAAAAApAAcAAAACAAAAAAApAAgAAAACAAAAAAApAAkAAAACAAAAAAApAAoAAAACAAAAAAAuAAYAAAABAAEAAAAuAAcAAAAAAAEAAAAuAAgAAAAAAAEAAAAuAAkAAAAAAAEAAAAuAAoAAAAAAAEAAAAvAAYAAAAEAAIAAAAvAAcAAAAAAAAAAAAvAAgAAAAAAAIAAAAvAAkAAAAAAAAAAAAvAAoAAAAAAAAAAAAwAAYAAAADAAIAAAAwAAcAAAAAAAAAAAAwAAgAAAAAAAAAAAAwAAkAAAABAAIAAAAwAAoAAAAAAAAAAAAxAAYAAAAEAAIAAAAxAAcAAAABAAIAAAAxAAgAAAAAAAAAAAAxAAkAAAAAAAAAAAAxAAoAAAAAAAAAAAAyAAYAAAADAAIAAAAyAAcAAAAAAAAAAAAyAAgAAAAAAAAAAAAyAAkAAAABAAIAAAAyAAoAAAAAAAIAAAAzAAYAAAABAAAAAAAzAAcAAAAAAAAAAAAzAAgAAAAAAAAAAAAzAAkAAAAAAAAAAAAzAAoAAAAAAAAAAAA0AAYAAAABAAAAAAA0AAcAAAAAAAAAAAA0AAgAAAAAAAAAAAA0AAkAAAAAAAAAAAA0AAoAAAAAAAAAAAA1AAYAAAADAAAAAAA1AAcAAAACAAAAAAA1AAgAAAACAAAAAAA1AAkAAAACAAAAAAA1AAoAAAACAAAAAAA6AAYAAAABAAEAAAA6AAcAAAAAAAEAAAA6AAgAAAAAAAEAAAA6AAkAAAAAAAEAAAA6AAoAAAAAAAEAAAA7AAYAAAABAAAAAAA7AAcAAAAAAAIAAAA7AAgAAAABAAIAAAA7AAkAAAAAAAAAAAA7AAoAAAABAAIAAAA8AAYAAAADAAAAAAA8AAcAAAACAAAAAAA8AAgAAAACAAAAAAA8AAkAAAACAAAAAAA8AAoAAAACAAAAAABBAAUAAAABAAEAAABBAAYAAAAAAAEAAABBAAcAAAAAAAEAAABBAAgAAAAAAAEAAABBAAkAAAAAAAEAAABBAAoAAAAAAAEAAABCAAUAAAABAAAAAABCAAYAAAAAAAAAAABCAAcAAAAAAAAAAABCAAgAAAAAAAAAAABCAAkAAAAAAAAAAABCAAoAAAAAAAAAAABDAAUAAAABAAAAAABDAAYAAAACAAIAAABDAAcAAAAAAAIAAABDAAgAAAAAAAAAAABDAAkAAAAAAAAAAABDAAoAAAAAAAAAAABEAAUAAAAEAAIAAABEAAYAAAAAAAAAAABEAAcAAAAAAAIAAABEAAgAAAAAAAAAAABEAAkAAAAAAAAAAABEAAoAAAAAAAAAAABFAAUAAAADAAIAAABFAAYAAAAAAAAAAABFAAcAAAAAAAAAAABFAAgAAAAAAAAAAABFAAkAAAAAAAAAAABFAAoAAAAAAAAAAABGAAUAAAADAAIAAABGAAYAAAAAAAAAAABGAAcAAAAAAAAAAABGAAgAAAABAAIAAABGAAkAAAAAAAAAAABGAAoAAAAAAAAAAABHAAUAAAABAAAAAABHAAYAAAAAAAAAAABHAAcAAAAAAAAAAABHAAgAAAAAAAAAAABHAAkAAAAAAAAAAABHAAoAAAAAAAAAAABIAAUAAAADAAAAAABIAAYAAAACAAAAAABIAAcAAAACAAAAAABIAAgAAAACAAAAAABIAAkAAAACAAAAAABIAAoAAAACAAAAAABOAAcAAAABAAEAAABOAAgAAAAAAAEAAABOAAkAAAAAAAEAAABOAAoAAAAAAAEAAABPAAcAAAABAAAAAABPAAgAAAAAAAAAAABPAAkAAAABAAIAAABPAAoAAAAAAAAAAABQAAcAAAABAAAAAABQAAgAAAABAAIAAABQAAkAAAAAAAAAAABQAAoAAAAAAAAAAABRAAcAAAAEAAIAAABRAAgAAAAAAAAAAABRAAkAAAAAAAAAAABRAAoAAAAAAAAAAABSAAcAAAAEAAIAAABSAAgAAAAAAAAAAABSAAkAAAAAAAAAAABSAAoAAAAAAAAAAABTAAcAAAAEAAIAAABTAAgAAAAAAAAAAABTAAkAAAACAAIAAABTAAoAAAAAAAAAAABUAAcAAAABAAAAAABUAAgAAAABAAIAAABUAAkAAAAAAAAAAABUAAoAAAACAAIAAABVAAcAAAADAAIAAABVAAgAAAABAAIAAABVAAkAAAAAAAAAAABVAAoAAAABAAIAAABWAAcAAAAFAAIAAABWAAgAAAAAAAIAAABWAAkAAAAAAAAAAABWAAoAAAAAAAIAAABXAAcAAAAEAAIAAABXAAgAAAAAAAAAAABXAAkAAAABAAIAAABXAAoAAAAAAAAAAABYAAcAAAABAAAAAABYAAgAAAAAAAAAAABYAAkAAAAAAAAAAABYAAoAAAAAAAAAAAAkAAMAAAAFAAEAAAAlAAMAAAAHAAAAAAAIAAkAAAAAAAMAAAAIAAoAAAABAAMAAAAJAAkAAAAAAAMAAAAJAAoAAAABAAMAAAAKAAkAAAAAAAMAAAAKAAoAAAABAAMAAAAZAAkAAAAAAAMAAAAZAAoAAAABAAMAAAAaAAkAAAAAAAMAAAAaAAoAAAABAAMAAAAbAAkAAAAAAAMAAAAbAAoAAAABAAMAAAAcAAkAAAAAAAMAAAAcAAoAAAABAAMAAAAdAAkAAAAAAAMAAAAdAAoAAAABAAMAAAAeAAkAAAAAAAMAAAAeAAoAAAABAAMAAAAfAAkAAAAAAAMAAAAfAAoAAAABAAMAAAAqAAkAAAAAAAMAAAAqAAoAAAABAAMAAAArAAkAAAAAAAMAAAArAAoAAAABAAMAAAAsAAkAAAAAAAMAAAAsAAoAAAABAAMAAAAtAAkAAAAAAAMAAAAtAAoAAAABAAMAAAA2AAkAAAAAAAMAAAA2AAoAAAABAAMAAAA3AAkAAAAAAAMAAAA3AAoAAAABAAMAAAA4AAkAAAAAAAMAAAA4AAoAAAABAAMAAAA5AAkAAAAAAAMAAAA5AAoAAAABAAMAAAA9AAkAAAAAAAMAAAA9AAoAAAABAAMAAAA+AAkAAAAAAAMAAAA+AAoAAAABAAMAAAA/AAkAAAAAAAMAAAA/AAoAAAABAAMAAABAAAkAAAAAAAMAAABAAAoAAAABAAMAAABJAAkAAAAAAAMAAABJAAoAAAABAAMAAABKAAkAAAAAAAMAAABKAAoAAAABAAMAAABLAAkAAAAAAAMAAABLAAoAAAABAAMAAABMAAkAAAAAAAMAAABMAAoAAAABAAMAAABNAAkAAAAAAAMAAABNAAoAAAABAAMAAAA=")
+tile_set = ExtResource("6_nwfj5")
+
+[node name="Traps" type="Node2D" parent="." unique_id=695046645]
+
+[node name="ThornPit8" parent="Traps" unique_id=795235277 instance=ExtResource("7_ihdql")]
+position = Vector2(608, 640)
+scale = Vector2(0.9583333, 1)
+
+[node name="ThornPit25" parent="Traps" unique_id=717852850 instance=ExtResource("7_ihdql")]
+position = Vector2(1824, 640)
+scale = Vector2(2.2916667, 1)
+
+[node name="ThornPit42" parent="Traps" unique_id=1054148029 instance=ExtResource("7_ihdql")]
+position = Vector2(2816, 640)
+scale = Vector2(1.2916666, 1)
+
+[node name="ThornPit54" parent="Traps" unique_id=28444868 instance=ExtResource("7_ihdql")]
+position = Vector2(3584, 640)
+scale = Vector2(1.2916666, 1)
+
+[node name="ThornPit61" parent="Traps" unique_id=276849677 instance=ExtResource("7_ihdql")]
+position = Vector2(4032, 640)
+scale = Vector2(1.2916666, 1)
+
+[node name="ThornPit73" parent="Traps" unique_id=158564624 instance=ExtResource("7_ihdql")]
+position = Vector2(4832, 640)
+scale = Vector2(1.625, 1)
+
+[node name="EyeTrap1" parent="Traps" unique_id=103894959 instance=ExtResource("8_hp45s")]
+position = Vector2(992, 448)
+
+[node name="FallingPillow1" parent="Traps" unique_id=910857685 instance=ExtResource("9_nf53n")]
+position = Vector2(1427.2, 38.4)
+drop = 252.60000000000002
+
+[node name="Nightmare1" parent="Traps" unique_id=1276037383 instance=ExtResource("10_faege")]
+position = Vector2(2432, 384)
+patrol_distance = 110.0
+
+[node name="ShadowWraith1" parent="Traps" unique_id=951068612 instance=ExtResource("11_so7ev")]
+position = Vector2(2816, 108.8)
+travel = Vector2(0, 270)
+
+[node name="EyeTrap2" parent="Traps" unique_id=1788426714 instance=ExtResource("8_hp45s")]
+position = Vector2(3148.8, 384)
+phase = 1.0
+
+[node name="FallingPillow2" parent="Traps" unique_id=1121990878 instance=ExtResource("9_nf53n")]
+position = Vector2(3372.8, 89.6)
+drop = 265.4
+
+[node name="MoonPendulum1" parent="Traps" unique_id=1754019604 instance=ExtResource("12_iqmjr")]
+position = Vector2(3596.8, -40)
+length = 330.0
+swing_degrees = 34.0
+
+[node name="TimedThorns1" parent="Traps" unique_id=1517439767 instance=ExtResource("13_l8774")]
+position = Vector2(3808, 384)
+hidden_time = 1.7
+
+[node name="Nightmare2" parent="Traps" unique_id=1600597129 instance=ExtResource("10_faege")]
+position = Vector2(4416, 320)
+start_direction = -1
+patrol_distance = 100.0
+
+[node name="EyeTrap3" parent="Traps" unique_id=704193324 instance=ExtResource("8_hp45s")]
+position = Vector2(5132.8, 448)
+
+[node name="FallingPillow3" parent="Traps" unique_id=502875902 instance=ExtResource("9_nf53n")]
+position = Vector2(5350.4, 140.8)
+drop = 278.2
+
+[node name="Platforms" type="Node2D" parent="." unique_id=472545158]
+
+[node name="SleepyCloud1" parent="Platforms" unique_id=634251087 instance=ExtResource("14_r4o87")]
+position = Vector2(1708.8, 351.2)
+kind = 1
+warn_time = 0.7
+gone_time = 1.2
+solid_time = 1.9
+
+[node name="SleepyCloud2" parent="Platforms" unique_id=1434495860 instance=ExtResource("14_r4o87")]
+position = Vector2(1920, 351.2)
+kind = 1
+warn_time = 0.7
+gone_time = 1.2
+solid_time = 1.9
+phase = 2.7
+
+[node name="NightLamp1" parent="Platforms" unique_id=327975418 instance=ExtResource("15_b67o0")]
+position = Vector2(3008, 384)
+
+[node name="PillowPlatform1" parent="Platforms" unique_id=1227758946 instance=ExtResource("16_8vp1l")]
+position = Vector2(4032, 443.8)
+travel = Vector2(0, -130)
+travel_seconds = 1.8
+stop_seconds = 0.5
+
+[node name="SleepyCloud3" parent="Platforms" unique_id=99873748 instance=ExtResource("14_r4o87")]
+position = Vector2(4761.6, 364)
+
+[node name="SleepyCloud4" parent="Platforms" unique_id=1313005653 instance=ExtResource("14_r4o87")]
+position = Vector2(4915.2, 415.2)
+
+[node name="LeftEdge" type="StaticBody2D" parent="." unique_id=2113620594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftEdge" unique_id=1709499471]
+position = Vector2(-32, -200)
+shape = SubResource("RectangleShape2D_juunj")
+
+[node name="RightEdge" type="StaticBody2D" parent="." unique_id=548551503]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightEdge" unique_id=624569700]
+position = Vector2(5728, -200)
+shape = SubResource("RectangleShape2D_nh5sl")
+
+[node name="GameUI" parent="." unique_id=1640924014 instance=ExtResource("17_r48m8")]

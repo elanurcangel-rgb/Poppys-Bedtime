@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/MainMenu.gd" id="1_kl3t2"]
+[ext_resource type="PackedScene" path="res://Scenes/Backgrounds/BG_Menu.tscn" id="2_ynupv"]
+[ext_resource type="Script" path="res://Scripts/World/Sway.gd" id="3_m48tj"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Platforms/sleepy_cloud.png" id="4_dvisc"]
+[ext_resource type="PackedScene" path="res://Scenes/Cinematics/PoppyInBed.tscn" id="5_ab04i"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Cinematic/z.png" id="6_hys1s"]
+[ext_resource type="Script" path="res://Scripts/UI/InkButton.gd" id="7_fgqbg"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/SettingsPanel.tscn" id="8_euk5f"]
+
+[sub_resource type="Gradient" id="Gradient_kdsd0"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[node name="MainMenu" type="Control" unique_id=1908414433]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_kl3t2")
+
+[node name="Background" parent="." unique_id=1256225228 instance=ExtResource("2_ynupv")]
+
+[node name="BedAnchor" type="Control" parent="." unique_id=157637657]
+anchors_preset = 0
+anchor_left = 0.71
+anchor_top = 0.63
+anchor_right = 0.71
+anchor_bottom = 0.63
+mouse_filter = 2
+
+[node name="Float" type="Node2D" parent="BedAnchor" unique_id=1568430259]
+script = ExtResource("3_m48tj")
+amount = 9.0
+speed = 0.7
+
+[node name="CloudBack" type="Sprite2D" parent="BedAnchor/Float" unique_id=101624281]
+position = Vector2(-150, 128)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("4_dvisc")
+hframes = 2
+
+[node name="PoppyInBed" parent="BedAnchor/Float" unique_id=1104829170 instance=ExtResource("5_ab04i")]
+scale = Vector2(0.5, 0.5)
+
+[node name="CloudFront" type="Sprite2D" parent="BedAnchor/Float" unique_id=2015821006]
+position = Vector2(120, 152)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("4_dvisc")
+hframes = 2
+
+[node name="Zzz" type="CPUParticles2D" parent="BedAnchor/Float" unique_id=867387446]
+position = Vector2(150, -120)
+amount = 3
+texture = ExtResource("6_hys1s")
+lifetime = 4.5
+direction = Vector2(0.35, -1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 26.0
+initial_velocity_max = 34.0
+angle_min = -12.0
+angle_max = 12.0
+scale_amount_min = 0.35
+scale_amount_max = 0.6
+color_ramp = SubResource("Gradient_kdsd0")
+
+[node name="Left" type="VBoxContainer" parent="." unique_id=1350402147]
+layout_mode = 0
+anchor_left = 0.075
+anchor_right = 0.45
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Logo" type="Label" parent="Left" unique_id=1686411200]
+layout_mode = 2
+theme_type_variation = &"Logo"
+theme_override_constants/line_spacing = -14
+text = "Poppy's
+Bedtime"
+
+[node name="Tagline" type="Label" parent="Left" unique_id=64502442]
+layout_mode = 2
+theme_type_variation = &"Small"
+text = "Rüyadan uyanmak için yatağını bul."
+
+[node name="Buttons" type="VBoxContainer" parent="Left" unique_id=1637327250]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 9
+
+[node name="Play" type="Button" parent="Left/Buttons" unique_id=1002766574]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Uykuya Dal"
+script = ExtResource("7_fgqbg")
+rank = 0
+
+[node name="Levels" type="Button" parent="Left/Buttons" unique_id=1185806848]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Bölümler"
+script = ExtResource("7_fgqbg")
+
+[node name="SettingsButton" type="Button" parent="Left/Buttons" unique_id=1550791406]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Ayarlar"
+script = ExtResource("7_fgqbg")
+
+[node name="Credits" type="Button" parent="Left/Buttons" unique_id=1929003087]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Emeği Geçenler"
+script = ExtResource("7_fgqbg")
+
+[node name="Quit" type="Button" parent="Left/Buttons" unique_id=1447211471]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Çıkış"
+script = ExtResource("7_fgqbg")
+rank = 2
+
+[node name="Settings" parent="." unique_id=1045386161 instance=ExtResource("8_euk5f")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15

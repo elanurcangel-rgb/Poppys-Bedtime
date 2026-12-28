@@ -1,0 +1,445 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/moon_crescent.png" id="1_iiuqi"]
+[ext_resource type="Script" path="res://Scripts/World/Sway.gd" id="2_o1ufs"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/star.png" id="3_2j6ku"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/cloud_a.png" id="4_fkk37"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/cloud_b.png" id="5_84bwn"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/window.png" id="6_dg7u4"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/mobile.png" id="7_kuqiq"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/hills_b.png" id="8_sovg5"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/pillow.png" id="9_fmi4h"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/hills_a.png" id="10_vj10g"]
+
+[sub_resource type="Gradient" id="Gradient_audgi"]
+colors = PackedColorArray(0.03137255, 0.03137255, 0.039215688, 1, 0.16862746, 0.16470589, 0.19215687, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d8l0v"]
+gradient = SubResource("Gradient_audgi")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_3827t"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.96862745, 0.95686275, 0.9372549, 0.13, 0.96862745, 0.95686275, 0.9372549, 0.0455, 0.96862745, 0.95686275, 0.9372549, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_swtu0"]
+gradient = SubResource("Gradient_3827t")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_kbmf2"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.55)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tsh1u"]
+gradient = SubResource("Gradient_kbmf2")
+width = 256
+height = 144
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.08, 1.08)
+
+[sub_resource type="Gradient" id="Gradient_fbobp"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.7882353, 0.78039217, 0.8039216, 0.1, 0.7882353, 0.78039217, 0.8039216, 0.035, 0.7882353, 0.78039217, 0.8039216, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_buxqu"]
+gradient = SubResource("Gradient_fbobp")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="BG_Level1" type="Node2D" unique_id=433440269]
+
+[node name="SkyLayer" type="CanvasLayer" parent="." unique_id=2120180310]
+layer = -10
+
+[node name="Sky" type="TextureRect" parent="SkyLayer" unique_id=907834629]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_d8l0v")
+expand_mode = 1
+
+[node name="Dust" type="CPUParticles2D" parent="SkyLayer" unique_id=1485106581]
+position = Vector2(640, 360)
+amount = 22
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(800, 420)
+direction = Vector2(1, -0.4)
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 16.0
+scale_amount_max = 2.4
+color = Color(0.97, 0.95, 0.93, 0.28)
+
+[node name="MoonAnchor" type="Control" parent="SkyLayer" unique_id=799283447]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+mouse_filter = 2
+
+[node name="Halo" type="Sprite2D" parent="SkyLayer/MoonAnchor" unique_id=1792734635]
+position = Vector2(-190, 130)
+scale = Vector2(4.6, 4.6)
+texture = SubResource("GradientTexture2D_swtu0")
+
+[node name="MoonCrescent" type="Sprite2D" parent="SkyLayer/MoonAnchor" unique_id=231850895]
+modulate = Color(0.86, 0.86, 0.8858, 1)
+position = Vector2(-190, 130)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("1_iiuqi")
+script = ExtResource("2_o1ufs")
+amount = 4.0
+speed = 0.5
+
+[node name="VignetteLayer" type="CanvasLayer" parent="." unique_id=565126420]
+layer = 3
+
+[node name="Vignette" type="TextureRect" parent="VignetteLayer" unique_id=1095368951]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_tsh1u")
+expand_mode = 1
+
+[node name="Stars" type="Parallax2D" parent="." unique_id=1931459356]
+z_index = -40
+scroll_scale = Vector2(0.05, 0.025)
+repeat_size = Vector2(1700, 0)
+repeat_times = 3
+
+[node name="Star0" type="Sprite2D" parent="Stars" unique_id=741107010]
+modulate = Color(0.5218875, 0.5218875, 0.5375441, 1)
+position = Vector2(26.127228, 263.07452)
+scale = Vector2(0.18067497, 0.18067497)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 1.4476166
+phase = 2.6280632615089417
+
+[node name="Star1" type="Sprite2D" parent="Stars" unique_id=1055613146]
+modulate = Color(0.7339378, 0.7339378, 0.75595593, 1)
+position = Vector2(116.52007, 182.32259)
+scale = Vector2(0.24418586, 0.24418586)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star2" type="Sprite2D" parent="Stars" unique_id=1629095139]
+modulate = Color(0.5979178, 0.5979178, 0.6158553, 1)
+position = Vector2(132.4652, 141.57657)
+scale = Vector2(0.28698933, 0.28698933)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star3" type="Sprite2D" parent="Stars" unique_id=1569899342]
+modulate = Color(0.7449367, 0.7449367, 0.7672848, 1)
+position = Vector2(232.72246, 50.46293)
+scale = Vector2(0.1509468, 0.1509468)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 0.7910113
+phase = 2.8758466
+
+[node name="Star4" type="Sprite2D" parent="Stars" unique_id=61586787]
+modulate = Color(0.6498344, 0.6498344, 0.66932946, 1)
+position = Vector2(279.80386, 79.28342)
+scale = Vector2(0.22147399, 0.22147399)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star5" type="Sprite2D" parent="Stars" unique_id=602968471]
+modulate = Color(0.6414075, 0.6414075, 0.6606497, 1)
+position = Vector2(346.50482, 136.1649)
+scale = Vector2(0.22588836, 0.22588836)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star6" type="Sprite2D" parent="Stars" unique_id=954439025]
+modulate = Color(0.5414803, 0.5414803, 0.5577247, 1)
+position = Vector2(421.7945, 282.83902)
+scale = Vector2(0.16878456, 0.16878456)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 0.8023716
+phase = 0.42724085
+
+[node name="Star7" type="Sprite2D" parent="Stars" unique_id=1658972112]
+modulate = Color(0.61128277, 0.61128277, 0.62962127, 1)
+position = Vector2(506.42398, 288.09094)
+scale = Vector2(0.15156403, 0.15156403)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star8" type="Sprite2D" parent="Stars" unique_id=556449477]
+modulate = Color(0.7387185, 0.7387185, 0.7608801, 1)
+position = Vector2(555.2114, 21.019997)
+scale = Vector2(0.20651239, 0.20651239)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star9" type="Sprite2D" parent="Stars" unique_id=548570298]
+modulate = Color(0.7239716, 0.7239716, 0.7456907, 1)
+position = Vector2(589.5326, 180.74998)
+scale = Vector2(0.21100397, 0.21100397)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 1.0396142
+phase = 3.422251582145691
+
+[node name="Star10" type="Sprite2D" parent="Stars" unique_id=948555529]
+modulate = Color(0.471425, 0.471425, 0.48556775, 1)
+position = Vector2(699.5025, 157.35924)
+scale = Vector2(0.17787898, 0.17787898)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star11" type="Sprite2D" parent="Stars" unique_id=233119723]
+modulate = Color(0.71490216, 0.71490216, 0.7363492, 1)
+position = Vector2(767.8921, 322.48386)
+scale = Vector2(0.24604163, 0.24604163)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star12" type="Sprite2D" parent="Stars" unique_id=1381234711]
+modulate = Color(0.50313187, 0.50313187, 0.51822585, 1)
+position = Vector2(812.66785, 137.78244)
+scale = Vector2(0.17999116, 0.17999116)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 1.5989506
+phase = 1.2834592
+
+[node name="Star13" type="Sprite2D" parent="Stars" unique_id=1407440776]
+modulate = Color(0.7450558, 0.7450558, 0.7674075, 1)
+position = Vector2(870.25336, 110.47555)
+scale = Vector2(0.28284815, 0.28284815)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star14" type="Sprite2D" parent="Stars" unique_id=729900330]
+modulate = Color(0.7313077, 0.7313077, 0.7532469, 1)
+position = Vector2(928.6645, 294.12073)
+scale = Vector2(0.17045774, 0.17045774)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star15" type="Sprite2D" parent="Stars" unique_id=925688706]
+modulate = Color(0.6057388, 0.6057388, 0.62391096, 1)
+position = Vector2(985.7471, 115.190605)
+scale = Vector2(0.23238507, 0.23238507)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 1.5172902
+phase = 5.284464240074158
+
+[node name="Star16" type="Sprite2D" parent="Stars" unique_id=395551798]
+modulate = Color(0.4983226, 0.4983226, 0.5132723, 1)
+position = Vector2(1078.3085, 149.4398)
+scale = Vector2(0.2881172, 0.2881172)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star17" type="Sprite2D" parent="Stars" unique_id=1732611774]
+modulate = Color(0.5565207, 0.5565207, 0.5732164, 1)
+position = Vector2(1124.9546, 291.2382)
+scale = Vector2(0.14090045, 0.14090045)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star18" type="Sprite2D" parent="Stars" unique_id=1290026619]
+modulate = Color(0.61834836, 0.61834836, 0.63689876, 1)
+position = Vector2(1182.9005, 173.31294)
+scale = Vector2(0.22884667, 0.22884667)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 1.237299
+phase = 3.4333301782608032
+
+[node name="Star19" type="Sprite2D" parent="Stars" unique_id=231492122]
+modulate = Color(0.4790932, 0.4790932, 0.49346596, 1)
+position = Vector2(1279.7819, 170.06337)
+scale = Vector2(0.24317625, 0.24317625)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star20" type="Sprite2D" parent="Stars" unique_id=120419942]
+modulate = Color(0.4597882, 0.4597882, 0.47358185, 1)
+position = Vector2(1310.8773, 257.8976)
+scale = Vector2(0.13834798, 0.13834798)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star21" type="Sprite2D" parent="Stars" unique_id=710091448]
+modulate = Color(0.6971047, 0.6971047, 0.7180178, 1)
+position = Vector2(1391.7255, 284.99768)
+scale = Vector2(0.23068342, 0.23068342)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 1.2988194
+phase = 1.1663052141666412
+
+[node name="Star22" type="Sprite2D" parent="Stars" unique_id=1538836219]
+modulate = Color(0.46353444, 0.46353444, 0.47744048, 1)
+position = Vector2(1467.076, 254.30016)
+scale = Vector2(0.18333036, 0.18333036)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star23" type="Sprite2D" parent="Stars" unique_id=848987545]
+modulate = Color(0.4940031, 0.4940031, 0.50882316, 1)
+position = Vector2(1505.205, 244.11848)
+scale = Vector2(0.16663402, 0.16663402)
+texture = ExtResource("3_2j6ku")
+
+[node name="Star24" type="Sprite2D" parent="Stars" unique_id=242885787]
+modulate = Color(0.4767942, 0.4767942, 0.49109805, 1)
+position = Vector2(1587.0105, 74.03124)
+scale = Vector2(0.26495036, 0.26495036)
+texture = ExtResource("3_2j6ku")
+script = ExtResource("2_o1ufs")
+motion = 3
+amount = 1.0
+speed = 1.0301436
+phase = 0.48925866186618805
+
+[node name="Star25" type="Sprite2D" parent="Stars" unique_id=446840859]
+modulate = Color(0.5063138, 0.5063138, 0.5215032, 1)
+position = Vector2(1657.764, 191.85403)
+scale = Vector2(0.279642, 0.279642)
+texture = ExtResource("3_2j6ku")
+
+[node name="Far" type="Parallax2D" parent="." unique_id=1108465874]
+z_index = -34
+scroll_scale = Vector2(0.14, 0.07)
+repeat_size = Vector2(1900, 0)
+repeat_times = 3
+
+[node name="CloudA" type="Sprite2D" parent="Far" unique_id=1320324757]
+modulate = Color(0.42, 0.42, 0.4326, 1)
+position = Vector2(620, 250)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_fkk37")
+script = ExtResource("2_o1ufs")
+amount = 5.0
+speed = 0.4
+
+[node name="CloudB" type="Sprite2D" parent="Far" unique_id=1925410935]
+modulate = Color(0.42, 0.42, 0.4326, 1)
+position = Vector2(1180, 330)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_84bwn")
+script = ExtResource("2_o1ufs")
+amount = 5.0
+speed = 0.5
+phase = 2.0
+
+[node name="Window" type="Sprite2D" parent="Far" unique_id=424341728]
+modulate = Color(0.42, 0.42, 0.4326, 1)
+position = Vector2(1420, 300)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_dg7u4")
+
+[node name="@Sprite2D@18" type="Sprite2D" parent="Far" unique_id=1286734948]
+modulate = Color(0.44, 0.44, 0.4532, 1)
+position = Vector2(1450, 440)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_fkk37")
+
+[node name="Mobile" type="Sprite2D" parent="Far" unique_id=447653097]
+modulate = Color(0.42, 0.42, 0.4326, 1)
+position = Vector2(690, 60)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_kuqiq")
+script = ExtResource("2_o1ufs")
+motion = 1
+amount = 3.0
+speed = 0.7
+phase = 1.0
+
+[node name="Hills_b380" type="Parallax2D" parent="." unique_id=1687549306]
+z_index = -30
+scroll_scale = Vector2(0.22, 0.11)
+repeat_size = Vector2(1536, 0)
+repeat_times = 3
+
+[node name="HillsB" type="Sprite2D" parent="Hills_b380" unique_id=471493616]
+modulate = Color(0.5, 0.5, 0.515, 1)
+position = Vector2(768, 580)
+texture = ExtResource("8_sovg5")
+
+[node name="Fog470" type="Parallax2D" parent="." unique_id=1693929468]
+z_index = -28
+scroll_scale = Vector2(0.35, 0.175)
+repeat_size = Vector2(1700, 0)
+autoscroll = Vector2(8, 0)
+repeat_times = 3
+
+[node name="Mist0" type="Sprite2D" parent="Fog470" unique_id=1265466315]
+position = Vector2(200, 470)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_buxqu")
+
+[node name="Mist1" type="Sprite2D" parent="Fog470" unique_id=2047075120]
+position = Vector2(630, 510)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_buxqu")
+
+[node name="Mist2" type="Sprite2D" parent="Fog470" unique_id=1638549326]
+position = Vector2(1060, 470)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_buxqu")
+
+[node name="Mist3" type="Sprite2D" parent="Fog470" unique_id=913868199]
+position = Vector2(1490, 510)
+scale = Vector2(7.5, 1.7)
+texture = SubResource("GradientTexture2D_buxqu")
+
+[node name="Near" type="Parallax2D" parent="." unique_id=2047221931]
+z_index = -26
+scroll_scale = Vector2(0.34, 0.17)
+repeat_size = Vector2(2100, 0)
+repeat_times = 3
+
+[node name="Pillow" type="Sprite2D" parent="Near" unique_id=1629274496]
+modulate = Color(0.42, 0.42, 0.4326, 1)
+position = Vector2(640, 120)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("9_fmi4h")
+script = ExtResource("2_o1ufs")
+amount = 9.0
+phase = 1.0
+
+[node name="@Sprite2D@19" type="Sprite2D" parent="Near" unique_id=1995941371]
+modulate = Color(0.42, 0.42, 0.4326, 1)
+position = Vector2(1500, 190)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_fmi4h")
+flip_h = true
+script = ExtResource("2_o1ufs")
+speed = 0.5
+phase = 3.0
+
+[node name="Hills_a480" type="Parallax2D" parent="." unique_id=816516149]
+z_index = -24
+scroll_scale = Vector2(0.4, 0.2)
+repeat_size = Vector2(1536, 0)
+repeat_times = 3
+
+[node name="HillsA" type="Sprite2D" parent="Hills_a480" unique_id=2109499668]
+modulate = Color(0.62, 0.62, 0.6386, 1)
+position = Vector2(768, 680)
+texture = ExtResource("10_vj10g")

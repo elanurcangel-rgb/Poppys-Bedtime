@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Enemies/pillow_velvet.png" id="2_0p0aa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p0aa"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(0, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijqxc"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(0, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfuwx"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(271, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajdd4"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(542, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g782"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(813, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1sdn"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(1084, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ptid"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(1355, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqh7e"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(1626, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cm6t"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(0, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4i623"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(271, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdwnq"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(542, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a00fl"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(813, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6yjo"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(1084, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rh4dv"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(1355, 0, 271, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73fmm"]
+atlas = ExtResource("2_0p0aa")
+region = Rect2(1626, 0, 271, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dgdgm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p0aa")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijqxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfuwx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajdd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g782")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1sdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ptid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqh7e")
+}],
+"loop": 1,
+"name": &"Walk left",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cm6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4i623")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdwnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a00fl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6yjo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rh4dv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73fmm")
+}],
+"loop": 1,
+"name": &"walk right",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_enemy"]
+radius = 24.0
+height = 56.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=982343642 groups=["Traps", "enemy"]]
+collision_layer = 2
+script = ExtResource("1_enemy")
+art_shift = -9.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1810185970]
+position = Vector2(-9, -23)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_dgdgm")
+animation = &"walk right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=435362556 groups=["Traps", "enemy"]]
+position = Vector2(0, -28)
+shape = SubResource("CapsuleShape2D_enemy")
+
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=1653698302]
+position = Vector2(30, -8)
+target_position = Vector2(0, 28)

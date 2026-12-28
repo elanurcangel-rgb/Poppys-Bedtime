@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Fonts/MPLUSRounded/MPLUSRounded1c-ExtraBold.ttf" id="1_i1b41"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/Star Choco.ttf" id="2_4qw53"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/MPLUSRounded/MPLUSRounded1c-Medium.ttf" id="3_vm5rr"]
+
+[resource]
+default_font = ExtResource("3_vm5rr")
+default_font_size = 20
+Button/font_sizes/font_size = 22
+Button/fonts/font = ExtResource("1_i1b41")
+Fonts/fonts/bold = ExtResource("1_i1b41")
+Heading/base_type = &"Label"
+Heading/font_sizes/font_size = 40
+Heading/fonts/font = ExtResource("1_i1b41")
+Label/colors/font_color = Color(0.96862745, 0.95686275, 0.9372549, 1)
+Logo/base_type = &"Label"
+Logo/font_sizes/font_size = 84
+Logo/fonts/font = ExtResource("2_4qw53")
+Overline/base_type = &"Label"
+Overline/colors/font_color = Color(0.6392157, 0.63529414, 0.65882355, 1)
+Overline/font_sizes/font_size = 16
+Overline/fonts/font = ExtResource("1_i1b41")
+Small/base_type = &"Label"
+Small/colors/font_color = Color(0.6392157, 0.63529414, 0.65882355, 1)
+Small/font_sizes/font_size = 16

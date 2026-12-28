@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Nightmare.gd" id="1_bl848"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Enemies/nightmare.png" id="2_6ydtn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4tsm"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(1032, 0, 258, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx5xq"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(1290, 0, 258, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntnmf"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(1548, 0, 258, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rbxy"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(1806, 0, 258, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq4oa"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(0, 0, 258, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qn73a"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(258, 0, 258, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvtq1"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(516, 0, 258, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nqvo"]
+atlas = ExtResource("2_6ydtn")
+region = Rect2(774, 0, 258, 195)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ldmpn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4tsm")
+}],
+"loop": 1,
+"name": &"alert",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx5xq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntnmf")
+}],
+"loop": 1,
+"name": &"charge",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rbxy")
+}],
+"loop": 1,
+"name": &"tired",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq4oa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qn73a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvtq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5nqvo")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lhmqa"]
+radius = 27.0
+height = 58.0
+
+[node name="Nightmare" type="CharacterBody2D" unique_id=1276037383 groups=["Traps", "enemy"]]
+collision_layer = 2
+script = ExtResource("1_bl848")
+speed = 60.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1720323451]
+position = Vector2(0, -36)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_ldmpn")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=430555806]
+position = Vector2(0, -29)
+shape = SubResource("CapsuleShape2D_lhmqa")
+
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=1728514350]
+position = Vector2(34, -8)
+target_position = Vector2(0, 28)

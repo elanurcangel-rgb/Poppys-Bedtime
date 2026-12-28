@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/SleepyCloud.gd" id="1_0jfgw"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Platforms/sleepy_cloud.png" id="2_5uqdw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hpbmt"]
+size = Vector2(108, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_801lw"]
+size = Vector2(100, 10)
+
+[sub_resource type="Curve" id="Curve_1rwci"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="SleepyCloud" type="StaticBody2D" unique_id=634251087]
+script = ExtResource("1_0jfgw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=321372940]
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("2_5uqdw")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1912218468]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_hpbmt")
+one_way_collision = true
+
+[node name="Sensor" type="Area2D" parent="." unique_id=993486819]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor" unique_id=1844190925]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_801lw")
+
+[node name="Puff" type="CPUParticles2D" parent="." unique_id=881422692]
+emitting = false
+amount = 12
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 85.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 2.5
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_1rwci")
+color = Color(0.8509804, 0.8352941, 0.8117647, 1)

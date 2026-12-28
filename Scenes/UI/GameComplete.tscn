@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/SimpleScreen.gd" id="1_k5o0m"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Cinematic/room_day.png" id="2_vod5o"]
+[ext_resource type="Script" path="res://Scripts/UI/InkPanel.gd" id="3_db5ka"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Collectibles/teddy.png" id="4_idxb2"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Poppy/poppy_idle_2x.png" id="5_6bkg7"]
+[ext_resource type="Script" path="res://Scripts/UI/InkButton.gd" id="6_wlghs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2sl0"]
+content_margin_left = 48.0
+content_margin_top = 36.0
+content_margin_right = 48.0
+content_margin_bottom = 36.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqe0m"]
+atlas = ExtResource("4_idxb2")
+region = Rect2(0, 0, 198, 216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nk5bv"]
+atlas = ExtResource("5_6bkg7")
+region = Rect2(60, 70, 420, 530)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crajv"]
+atlas = ExtResource("4_idxb2")
+region = Rect2(0, 0, 198, 216)
+
+[node name="GameComplete" type="Control" unique_id=616509714]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_k5o0m")
+track = "wake"
+
+[node name="Room" type="TextureRect" parent="." unique_id=1490405174]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_vod5o")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="." unique_id=85907195]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.018, 0.025, 0.1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=575654676]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=988531647]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u2sl0")
+script = ExtResource("3_db5ka")
+padding = Vector2(48, 36)
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel" unique_id=1749557898]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Family" type="HBoxContainer" parent="Center/Panel/Content" unique_id=757248615]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TeddyL" type="TextureRect" parent="Center/Panel/Content/Family" unique_id=597403307]
+custom_minimum_size = Vector2(74, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_eqe0m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Poppy" type="TextureRect" parent="Center/Panel/Content/Family" unique_id=1885444634]
+custom_minimum_size = Vector2(110, 138)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_nk5bv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TeddyR" type="TextureRect" parent="Center/Panel/Content/Family" unique_id=1587034362]
+custom_minimum_size = Vector2(74, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_crajv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/Panel/Content" unique_id=142129966]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Günaydın, Poppy!"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Center/Panel/Content" unique_id=1204795402]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Small"
+text = "Bütün ayıcıklar evde."
+horizontal_alignment = 1
+
+[node name="Levels" type="Button" parent="Center/Panel/Content" unique_id=297360378]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Bölümler"
+script = ExtResource("6_wlghs")
+
+[node name="Credits" type="Button" parent="Center/Panel/Content" unique_id=1445242163]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Emeği Geçenler"
+script = ExtResource("6_wlghs")
+
+[node name="Menu" type="Button" parent="Center/Panel/Content" unique_id=847134269]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Ana Menü"
+script = ExtResource("6_wlghs")
+rank = 0

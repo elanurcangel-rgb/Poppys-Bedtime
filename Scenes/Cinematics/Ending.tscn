@@ -1,0 +1,685 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://Scripts/Cinematics/Cinematic.gd" id="1_pf86u"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/sun.png" id="2_eiip4"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/hills_a.png" id="3_c0ljs"]
+[ext_resource type="TileSet" path="res://Assets/Dream/Tiles/dream_tileset.tres" id="4_o2shm"]
+[ext_resource type="PackedScene" path="res://Scenes/Cinematics/PoppyInBed.tscn" id="5_ud4df"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Collectibles/teddy.png" id="6_km8q8"]
+[ext_resource type="SpriteFrames" path="res://Assets/Dream/Poppy/poppy_frames_2x.tres" id="7_7ir3y"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Cinematic/room_day.png" id="8_3n3yb"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/lamp.png" id="9_ah6hr"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Backgrounds/star.png" id="10_x6kuf"]
+[ext_resource type="Theme" path="res://Assets/Dream/UI/dream_theme.tres" id="11_p46a4"]
+[ext_resource type="Script" path="res://Scripts/UI/InkButton.gd" id="12_so8oe"]
+
+[sub_resource type="Gradient" id="Gradient_3kluk"]
+colors = PackedColorArray(0.03137255, 0.03137255, 0.039215688, 1, 0.20392157, 0.2, 0.22745098, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hg6cv"]
+gradient = SubResource("Gradient_3kluk")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_ojqay"]
+colors = PackedColorArray(0.2901961, 0.28235295, 0.30588236, 1, 0.84705883, 0.8235294, 0.78431374, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4iwgv"]
+gradient = SubResource("Gradient_ojqay")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_cx1r8"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.9647059, 0.89411765, 0.6, 1, 0.9647059, 0.89411765, 0.21, 1, 0.9647059, 0.89411765, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q6q00"]
+gradient = SubResource("Gradient_cx1r8")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_snouo"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.94509804, 0.8392157, 0.6, 1, 0.94509804, 0.8392157, 0.21, 1, 0.94509804, 0.8392157, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3878y"]
+gradient = SubResource("Gradient_snouo")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hhx5"]
+atlas = ExtResource("6_km8q8")
+region = Rect2(0, 0, 198, 216)
+
+[sub_resource type="Gradient" id="Gradient_ed18e"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.9529412, 0.84705883, 0.75, 1, 0.9529412, 0.84705883, 0.2625, 1, 0.9529412, 0.84705883, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yrisk"]
+gradient = SubResource("Gradient_ed18e")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_co2k5"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.6)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mxa1k"]
+gradient = SubResource("Gradient_co2k5")
+width = 256
+height = 144
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.08, 1.08)
+
+[sub_resource type="Animation" id="Animation_klcwy"]
+length = 19.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage/Dream:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/Dream/Dawn:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 6.2),
+"transitions": PackedFloat32Array(-1.7, -1.7, -1.7),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stage/Dream/Sun:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 6.4),
+"transitions": PackedFloat32Array(-1.7, -1.7),
+"update": 0,
+"values": [Vector2(780, 600), Vector2(780, 330)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stage/Dream/Sun/Halo:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 6.4),
+"transitions": PackedFloat32Array(-1.7, -1.7),
+"update": 0,
+"values": [Vector2(6, 6), Vector2(15, 15)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stage/Dream/Bed/Head:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stage/Dream/Bed/Teddy:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stage/Dream/Bed/Head:animation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 5.5, 5.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"open", &"half", &"closed"]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Stage/Dream/Bed:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 4.73, 4.85, 5.1),
+"transitions": PackedFloat32Array(-1.7, 1, -1.7, -1.7),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(0.25, 0.25), Vector2(0.262, 0.232), Vector2(0.25, 0.25)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Stage/Dream/Teddy1:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.4, 0.455, 0.51, 0.565, 0.62, 0.675, 0.73, 0.785, 0.84, 0.86, 0.915, 0.97, 1.025, 1.08, 1.135, 1.19, 1.245, 1.3, 1.32, 1.375, 1.43, 1.485, 1.54, 1.595, 1.65, 1.705, 1.76, 1.78, 1.835, 1.89, 1.945, 2, 2.055, 2.11, 2.165, 2.22, 2.24, 2.295, 2.35, 2.405, 2.46, 2.515, 2.57, 2.625, 2.68, 2.7, 2.755, 2.81, 2.865, 2.92, 2.975, 3.03, 3.085, 3.14, 3.16, 3.215, 3.27, 3.325, 3.38, 3.435, 3.49, 3.545, 3.6, 3.62, 3.675, 3.73, 3.785, 3.84, 3.895, 3.95, 4.005, 4.06, 4.08, 4.135, 4.19, 4.245, 4.3, 4.355, 4.41, 4.465, 4.52, 5.3, 5.3525, 5.405, 5.4575, 5.51, 5.5625, 5.615, 5.6675, 5.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-190, 488), Vector2(-176.66667, 473.125), Vector2(-163.33333, 462.5), Vector2(-150, 456.125), Vector2(-136.66667, 454), Vector2(-123.333336, 456.125), Vector2(-110, 462.5), Vector2(-96.66667, 473.125), Vector2(-83.333336, 488), Vector2(-83.333336, 488), Vector2(-70, 473.125), Vector2(-56.666668, 462.5), Vector2(-43.333336, 456.125), Vector2(-30, 454), Vector2(-16.666664, 456.125), Vector2(-3.3333359, 462.5), Vector2(10, 473.125), Vector2(23.333336, 488), Vector2(23.333334, 488), Vector2(36.666668, 473.125), Vector2(50, 462.5), Vector2(63.333336, 456.125), Vector2(76.666664, 454), Vector2(90, 456.125), Vector2(103.333336, 462.5), Vector2(116.666664, 473.125), Vector2(130, 488), Vector2(130, 488), Vector2(143.33333, 473.125), Vector2(156.66667, 462.5), Vector2(170, 456.125), Vector2(183.33334, 454), Vector2(196.66667, 456.125), Vector2(210, 462.5), Vector2(223.33334, 473.125), Vector2(236.66667, 488), Vector2(236.66667, 488), Vector2(250, 473.125), Vector2(263.33334, 462.5), Vector2(276.6667, 456.125), Vector2(290, 454), Vector2(303.33334, 456.125), Vector2(316.6667, 462.5), Vector2(330, 473.125), Vector2(343.33334, 488), Vector2(343.33334, 488), Vector2(356.6667, 473.125), Vector2(370, 462.5), Vector2(383.33334, 456.125), Vector2(396.6667, 454), Vector2(410, 456.125), Vector2(423.33334, 462.5), Vector2(436.6667, 473.125), Vector2(450, 488), Vector2(450, 488), Vector2(463.33334, 473.125), Vector2(476.6667, 462.5), Vector2(490, 456.125), Vector2(503.33334, 454), Vector2(516.6667, 456.125), Vector2(530, 462.5), Vector2(543.3334, 473.125), Vector2(556.6667, 488), Vector2(556.6667, 488), Vector2(570, 473.125), Vector2(583.3334, 462.5), Vector2(596.6667, 456.125), Vector2(610, 454), Vector2(623.3333, 456.125), Vector2(636.6666, 462.5), Vector2(650, 473.125), Vector2(663.3333, 488), Vector2(663.3333, 488), Vector2(676.6666, 473.125), Vector2(690, 462.5), Vector2(703.3333, 456.125), Vector2(716.6666, 454), Vector2(730, 456.125), Vector2(743.3333, 462.5), Vector2(756.6667, 473.125), Vector2(770, 488), Vector2(770, 488), Vector2(782.5, 455.75), Vector2(795, 429.75), Vector2(807.5, 410), Vector2(820, 396.5), Vector2(832.5, 389.25), Vector2(845, 388.25), Vector2(857.5, 393.5), Vector2(870, 405)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Stage/Dream/Teddy1:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 5.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Stage/Dream/Teddy2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.45, 0.505, 0.56, 0.615, 0.67, 0.725, 0.78, 0.835, 0.89, 0.91, 0.965, 1.02, 1.075, 1.13, 1.185, 1.24, 1.295, 1.35, 1.37, 1.425, 1.48, 1.535, 1.59, 1.645, 1.7, 1.755, 1.81, 1.83, 1.885, 1.94, 1.995, 2.05, 2.105, 2.16, 2.215, 2.27, 2.29, 2.345, 2.4, 2.455, 2.51, 2.565, 2.62, 2.675, 2.73, 2.75, 2.805, 2.86, 2.915, 2.97, 3.025, 3.08, 3.135, 3.19, 3.21, 3.265, 3.32, 3.375, 3.43, 3.485, 3.54, 3.595, 3.65, 3.67, 3.725, 3.78, 3.835, 3.89, 3.945, 4, 4.055, 4.11, 4.13, 4.185, 4.24, 4.295, 4.35, 4.405, 4.46, 4.515, 4.57),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-275, 488), Vector2(-261.59723, 473.125), Vector2(-248.19444, 462.5), Vector2(-234.79166, 456.125), Vector2(-221.38889, 454), Vector2(-207.98611, 456.125), Vector2(-194.58333, 462.5), Vector2(-181.18054, 473.125), Vector2(-167.77777, 488), Vector2(-167.77777, 488), Vector2(-154.375, 473.125), Vector2(-140.97221, 462.5), Vector2(-127.56944, 456.125), Vector2(-114.166664, 454), Vector2(-100.763885, 456.125), Vector2(-87.361115, 462.5), Vector2(-73.958336, 473.125), Vector2(-60.555557, 488), Vector2(-60.555557, 488), Vector2(-47.15278, 473.125), Vector2(-33.75, 462.5), Vector2(-20.347221, 456.125), Vector2(-6.9444427, 454), Vector2(6.458336, 456.125), Vector2(19.861115, 462.5), Vector2(33.263893, 473.125), Vector2(46.66667, 488), Vector2(46.666668, 488), Vector2(60.069443, 473.125), Vector2(73.47222, 462.5), Vector2(86.875, 456.125), Vector2(100.27777, 454), Vector2(113.68056, 456.125), Vector2(127.08333, 462.5), Vector2(140.4861, 473.125), Vector2(153.88889, 488), Vector2(153.88889, 488), Vector2(167.29166, 473.125), Vector2(180.69444, 462.5), Vector2(194.09723, 456.125), Vector2(207.5, 454), Vector2(220.90277, 456.125), Vector2(234.30556, 462.5), Vector2(247.70834, 473.125), Vector2(261.1111, 488), Vector2(261.1111, 488), Vector2(274.5139, 473.125), Vector2(287.9167, 462.5), Vector2(301.31946, 456.125), Vector2(314.72223, 454), Vector2(328.125, 456.125), Vector2(341.52777, 462.5), Vector2(354.93057, 473.125), Vector2(368.33334, 488), Vector2(368.33334, 488), Vector2(381.7361, 473.125), Vector2(395.1389, 462.5), Vector2(408.54166, 456.125), Vector2(421.94446, 454), Vector2(435.34723, 456.125), Vector2(448.75, 462.5), Vector2(462.15277, 473.125), Vector2(475.55554, 488), Vector2(475.55554, 488), Vector2(488.9583, 473.125), Vector2(502.36108, 462.5), Vector2(515.76385, 456.125), Vector2(529.1666, 454), Vector2(542.56946, 456.125), Vector2(555.9722, 462.5), Vector2(569.375, 473.125), Vector2(582.7778, 488), Vector2(582.7778, 488), Vector2(596.18054, 473.125), Vector2(609.5833, 462.5), Vector2(622.9861, 456.125), Vector2(636.3889, 454), Vector2(649.7917, 456.125), Vector2(663.19446, 462.5), Vector2(676.5972, 473.125), Vector2(690, 488)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Stage/Dream/Teddy3:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.5, 0.555, 0.61, 0.665, 0.72, 0.775, 0.83, 0.885, 0.94, 0.96, 1.015, 1.07, 1.125, 1.18, 1.235, 1.29, 1.345, 1.4, 1.42, 1.475, 1.53, 1.585, 1.64, 1.695, 1.75, 1.805, 1.86, 1.88, 1.935, 1.99, 2.045, 2.1, 2.155, 2.21, 2.265, 2.32, 2.34, 2.395, 2.45, 2.505, 2.56, 2.615, 2.67, 2.725, 2.78, 2.8, 2.855, 2.91, 2.965, 3.02, 3.075, 3.13, 3.185, 3.24, 3.26, 3.315, 3.37, 3.425, 3.48, 3.535, 3.59, 3.645, 3.7, 3.72, 3.775, 3.83, 3.885, 3.94, 3.995, 4.05, 4.105, 4.16, 4.18, 4.235, 4.29, 4.345, 4.4, 4.455, 4.51, 4.565, 4.62),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-360, 488), Vector2(-346.52777, 473.125), Vector2(-333.05554, 462.5), Vector2(-319.58334, 456.125), Vector2(-306.1111, 454), Vector2(-292.6389, 456.125), Vector2(-279.1667, 462.5), Vector2(-265.69446, 473.125), Vector2(-252.22223, 488), Vector2(-252.22223, 488), Vector2(-238.75, 473.125), Vector2(-225.27779, 462.5), Vector2(-211.80556, 456.125), Vector2(-198.33334, 454), Vector2(-184.86111, 456.125), Vector2(-171.38889, 462.5), Vector2(-157.91666, 473.125), Vector2(-144.44444, 488), Vector2(-144.44444, 488), Vector2(-130.97223, 473.125), Vector2(-117.5, 462.5), Vector2(-104.02778, 456.125), Vector2(-90.55556, 454), Vector2(-77.083336, 456.125), Vector2(-63.611115, 462.5), Vector2(-50.138893, 473.125), Vector2(-36.66667, 488), Vector2(-36.666668, 488), Vector2(-23.194445, 473.125), Vector2(-9.722221, 462.5), Vector2(3.7500038, 456.125), Vector2(17.222225, 454), Vector2(30.694447, 456.125), Vector2(44.166676, 462.5), Vector2(57.638897, 473.125), Vector2(71.111115, 488), Vector2(71.111115, 488), Vector2(84.583336, 473.125), Vector2(98.05556, 462.5), Vector2(111.52778, 456.125), Vector2(125, 454), Vector2(138.47223, 456.125), Vector2(151.94444, 462.5), Vector2(165.41666, 473.125), Vector2(178.88889, 488), Vector2(178.88889, 488), Vector2(192.36111, 473.125), Vector2(205.83333, 462.5), Vector2(219.30554, 456.125), Vector2(232.77777, 454), Vector2(246.25, 456.125), Vector2(259.72223, 462.5), Vector2(273.19443, 473.125), Vector2(286.66666, 488), Vector2(286.66666, 488), Vector2(300.1389, 473.125), Vector2(313.6111, 462.5), Vector2(327.08334, 456.125), Vector2(340.55554, 454), Vector2(354.02777, 456.125), Vector2(367.5, 462.5), Vector2(380.97223, 473.125), Vector2(394.44446, 488), Vector2(394.44446, 488), Vector2(407.9167, 473.125), Vector2(421.38892, 462.5), Vector2(434.8611, 456.125), Vector2(448.33334, 454), Vector2(461.80557, 456.125), Vector2(475.27777, 462.5), Vector2(488.75, 473.125), Vector2(502.22223, 488), Vector2(502.22223, 488), Vector2(515.69446, 473.125), Vector2(529.1667, 462.5), Vector2(542.6389, 456.125), Vector2(556.1111, 454), Vector2(569.5833, 456.125), Vector2(583.05554, 462.5), Vector2(596.5278, 473.125), Vector2(610, 488)]
+}
+tracks/12/type = "method"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath(".")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(4.75, 5.72, 5.9, 10.4, 13.95, 16.45, 16.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["pillow_thud", -14.0],
+"method": &"sound"
+}, {
+"args": ["land", -14.0],
+"method": &"sound"
+}, {
+"args": ["sleep", -8.0],
+"method": &"sound"
+}, {
+"args": ["wake", -4.0],
+"method": &"sound"
+}, {
+"args": ["land", -12.0],
+"method": &"sound"
+}, {
+"args": ["land", -14.0],
+"method": &"sound"
+}, {
+"args": ["teddy_all", -12.0],
+"method": &"sound"
+}]
+}
+tracks/13/type = "method"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Stage/Dream/Poppy/Sprite")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.05, 3.5, 4.28),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["Walk", 2.0],
+"method": &"play"
+}, {
+"args": ["Idle"],
+"method": &"play"
+}, {
+"args": ["Jump", 1.8],
+"method": &"play"
+}]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Stage/Dream/Poppy:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.3, 3.5, 4.3, 4.35625, 4.4125, 4.46875, 4.525, 4.58125, 4.6375, 4.69375, 4.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-80, 520), Vector2(-80, 520), Vector2(690, 520), Vector2(690, 520), Vector2(715, 463.75), Vector2(740, 421.25), Vector2(765, 392.5), Vector2(790, 377.5), Vector2(815, 376.25), Vector2(840, 388.75), Vector2(865, 415), Vector2(890, 455)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Stage/Dream/Poppy:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 4.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Stage/Room:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 7.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Stage/Room/Bed/Head:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 13.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Stage/Room/Bed/Head:animation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 9.6, 9.95, 10.4, 10.8, 11.5, 11.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"closed", &"half", &"closed", &"half", &"open", &"half", &"open"]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Stage/Room:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(7.3, 11.3, 12.8),
+"transitions": PackedFloat32Array(-1.7, -1.7, -1.7),
+"update": 0,
+"values": [Vector2(2.2, 2.2), Vector2(2.2, 2.2), Vector2(1, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Stage/Room:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(7.3, 11.3, 12.8),
+"transitions": PackedFloat32Array(-1.7, -1.7, -1.7),
+"update": 0,
+"values": [Vector2(-1373.2001, -504.80005), Vector2(-1373.2001, -504.80005), Vector2(0, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Stage/Room/Poppy:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 13.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/22/type = "method"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Stage/Room/Poppy/Sprite")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(13.4, 13.95, 16, 16.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": ["Jump", 1.6],
+"method": &"play"
+}, {
+"args": ["Idle"],
+"method": &"play"
+}, {
+"args": ["Jump", 1.6],
+"method": &"play"
+}, {
+"args": ["Idle"],
+"method": &"play"
+}]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Stage/Room/Poppy:position")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 13.4, 13.46875, 13.5375, 13.60625, 13.675, 13.74375, 13.8125, 13.88125, 13.95, 16, 16.05625, 16.1125, 16.16875, 16.225, 16.28125, 16.3375, 16.39375, 16.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(880, 470), Vector2(880, 470), Vector2(840, 427.875), Vector2(800, 402), Vector2(760, 392.375), Vector2(720, 399), Vector2(680, 421.875), Vector2(640, 461), Vector2(600, 516.375), Vector2(560, 588), Vector2(560, 588), Vector2(560, 561.75), Vector2(560, 543), Vector2(560, 531.75), Vector2(560, 528), Vector2(560, 531.75), Vector2(560, 543), Vector2(560, 561.75), Vector2(560, 588)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Stage/Room/Poppy/Sprite:flip_h")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 15.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Stage/Room/Poppy:scale")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(13.9, 14.02, 14.25, 14.6, 15.1, 15.45, 16.44, 16.52, 16.75),
+"transitions": PackedFloat32Array(-1.7, -1.7, -1.7, -1.7, -1.7, -1.7, -1.7, -1.7, -1.7),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 0.88), Vector2(1, 1), Vector2(1, 1), Vector2(0.93, 1.1), Vector2(1, 1), Vector2(1, 1), Vector2(1.08, 0.9), Vector2(1, 1)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Stage/Room/DreamStar:scale")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 16.6, 17, 17.7),
+"transitions": PackedFloat32Array(-1.7, 1, -1.7, -1.7),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0.5, 0.5), Vector2(0, 0)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Stage/Room/DreamStar:position")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(16.6, 17.7),
+"transitions": PackedFloat32Array(-1.7, -1.7),
+"update": 0,
+"values": [Vector2(838, 335), Vector2(850, 255)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Stage/Room/DreamStar:rotation")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(16.6, 17.7),
+"transitions": PackedFloat32Array(-1.7, -1.7),
+"update": 0,
+"values": [0.0, 1.6]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Overlay/Fade:modulate")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.15, 1, 18, 18.9),
+"transitions": PackedFloat32Array(-1.7, -1.7, -1.7, -1.7, -1.7),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Overlay/White:modulate")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 6.2, 7.2, 7.6, 8.9),
+"transitions": PackedFloat32Array(-1.7, -1.7, -1.7, -1.7, -1.7),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q650r"]
+_data = {
+&"story": SubResource("Animation_klcwy")
+}
+
+[node name="Ending" type="Node2D" unique_id=951592012]
+script = ExtResource("1_pf86u")
+next_scene = "res://Scenes/UI/GameComplete.tscn"
+track = "wake"
+
+[node name="Letterbox" type="ColorRect" parent="." unique_id=2043775661]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 4500.0
+offset_bottom = 2500.0
+mouse_filter = 2
+color = Color(0.03137255, 0.03137255, 0.039215688, 1)
+
+[node name="Stage" type="Node2D" parent="." unique_id=1449430990]
+
+[node name="Dream" type="Node2D" parent="Stage" unique_id=888762642]
+
+[node name="Night" type="TextureRect" parent="Stage/Dream" unique_id=1871999825]
+offset_left = -700.0
+offset_top = -400.0
+offset_right = 3700.0
+offset_bottom = 1050.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_hg6cv")
+
+[node name="Dawn" type="TextureRect" parent="Stage/Dream" unique_id=415810790]
+offset_left = -700.0
+offset_top = -400.0
+offset_right = 3700.0
+offset_bottom = 1050.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_4iwgv")
+
+[node name="Sun" type="Node2D" parent="Stage/Dream" unique_id=1584070589]
+position = Vector2(780, 560)
+
+[node name="Halo" type="Sprite2D" parent="Stage/Dream/Sun" unique_id=584181347]
+scale = Vector2(9, 9)
+texture = SubResource("GradientTexture2D_q6q00")
+
+[node name="Disc" type="Sprite2D" parent="Stage/Dream/Sun" unique_id=1866005170]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_eiip4")
+
+[node name="Hill0" type="Sprite2D" parent="Stage/Dream" unique_id=1055403695]
+modulate = Color(0.85, 0.85, 0.88, 1)
+position = Vector2(280, 455)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("3_c0ljs")
+
+[node name="Hill1" type="Sprite2D" parent="Stage/Dream" unique_id=1561149153]
+modulate = Color(0.85, 0.85, 0.88, 1)
+position = Vector2(1380, 455)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("3_c0ljs")
+
+[node name="Ground" type="TileMapLayer" parent="Stage/Dream" unique_id=1450618410]
+position = Vector2(0, 8)
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAD+/wgAAAABAAEAAAD+/wkAAAAAAAEAAAD+/woAAAAAAAEAAAD//wgAAAABAAAAAAD//wkAAAAAAAAAAAD//woAAAAAAAAAAAAAAAgAAAABAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAgAAAABAAAAAAABAAkAAAABAAIAAAABAAoAAAAAAAAAAAACAAgAAAABAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAAgAAAABAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAgAAAABAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAgAAAABAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAgAAAAFAAIAAAAGAAkAAAAAAAAAAAAGAAoAAAACAAIAAAAHAAgAAAABAAAAAAAHAAkAAAABAAIAAAAHAAoAAAAAAAAAAAAIAAgAAAAFAAIAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAgAAAAFAAIAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAgAAAABAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAgAAAADAAIAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAgAAAADAAIAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAgAAAABAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAgAAAAFAAIAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAgAAAABAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAgAAAABAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAgAAAABAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAASAAgAAAABAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAATAAgAAAADAAAAAAATAAkAAAACAAAAAAATAAoAAAACAAAAAAA=")
+tile_set = ExtResource("4_o2shm")
+
+[node name="BedGlow" type="Sprite2D" parent="Stage/Dream" unique_id=433015179]
+position = Vector2(860, 440)
+scale = Vector2(5, 5)
+texture = SubResource("GradientTexture2D_3878y")
+
+[node name="Bed" parent="Stage/Dream" unique_id=1104829170 instance=ExtResource("5_ud4df")]
+position = Vector2(860, 428)
+scale = Vector2(0.25, 0.25)
+
+[node name="Teddy1" type="Sprite2D" parent="Stage/Dream" unique_id=1255616177]
+position = Vector2(-200, 484)
+scale = Vector2(0.27, 0.27)
+texture = SubResource("AtlasTexture_4hhx5")
+
+[node name="Teddy2" type="Sprite2D" parent="Stage/Dream" unique_id=685844488]
+position = Vector2(-200, 484)
+scale = Vector2(0.27, 0.27)
+texture = SubResource("AtlasTexture_4hhx5")
+
+[node name="Teddy3" type="Sprite2D" parent="Stage/Dream" unique_id=1233875431]
+position = Vector2(-200, 484)
+scale = Vector2(0.27, 0.27)
+texture = SubResource("AtlasTexture_4hhx5")
+
+[node name="Poppy" type="Node2D" parent="Stage/Dream" unique_id=1255168873]
+position = Vector2(-80, 520)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Stage/Dream/Poppy" unique_id=443918716]
+position = Vector2(0, -75.3)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("7_7ir3y")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="Room" type="Node2D" parent="Stage" unique_id=408347764]
+visible = false
+
+[node name="Wall" type="Sprite2D" parent="Stage/Room" unique_id=2017308868]
+position = Vector2(576, 324)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_3n3yb")
+
+[node name="SunLight" type="Sprite2D" parent="Stage/Room" unique_id=594784861]
+position = Vector2(240, 190)
+scale = Vector2(9, 9)
+texture = SubResource("GradientTexture2D_yrisk")
+
+[node name="BedsideLamp" type="Sprite2D" parent="Stage/Room" unique_id=1135387311]
+modulate = Color(1.9, 1.88, 1.85, 1)
+position = Vector2(1064, 316)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("9_ah6hr")
+
+[node name="Bed" parent="Stage/Room" unique_id=425773059 instance=ExtResource("5_ud4df")]
+position = Vector2(830, 412)
+scale = Vector2(0.42, 0.42)
+
+[node name="Poppy" type="Node2D" parent="Stage/Room" unique_id=1766572848]
+position = Vector2(880, 470)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Stage/Room/Poppy" unique_id=2011453355]
+position = Vector2(0, -117.97)
+scale = Vector2(0.47, 0.47)
+sprite_frames = ExtResource("7_7ir3y")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="DreamStar" type="Sprite2D" parent="Stage/Room" unique_id=621956759]
+modulate = Color(2.2, 2.1, 1.9, 1)
+position = Vector2(838, 335)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("10_x6kuf")
+
+[node name="Vignette" type="TextureRect" parent="Stage" unique_id=1116296023]
+z_index = 20
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_mxa1k")
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=376385334]
+layer = 2
+
+[node name="Fade" type="ColorRect" parent="Overlay" unique_id=1228336950]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.025, 1)
+
+[node name="White" type="ColorRect" parent="Overlay" unique_id=930251607]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.96862745, 0.95686275, 0.9372549, 1)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=853642790]
+layer = 3
+
+[node name="Skip" type="Button" parent="UI" unique_id=400695870]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 44)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -66.0
+offset_right = -28.0
+offset_bottom = -22.0
+theme = ExtResource("11_p46a4")
+text = "Atla"
+script = ExtResource("12_so8oe")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=500686266]
+libraries/ = SubResource("AnimationLibrary_q650r")

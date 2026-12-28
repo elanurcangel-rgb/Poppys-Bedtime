@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/MovingPlatform.gd" id="1_a3i1r"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Platforms/pillow_platform.png" id="2_15pa2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4rlor"]
+size = Vector2(136, 30)
+
+[node name="PillowPlatform" type="AnimatableBody2D" unique_id=1227758946]
+script = ExtResource("1_a3i1r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=155706971]
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("2_15pa2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1595789050]
+shape = SubResource("RectangleShape2D_4rlor")
+one_way_collision = true

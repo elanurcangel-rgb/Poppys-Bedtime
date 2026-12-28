@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Traps/ShadowWraith.gd" id="1_rs0rr"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Enemies/shadow_wraith.png" id="2_3870e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2cne"]
+atlas = ExtResource("2_3870e")
+region = Rect2(0, 0, 252, 231)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xi3ew"]
+atlas = ExtResource("2_3870e")
+region = Rect2(252, 0, 252, 231)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgmm2"]
+atlas = ExtResource("2_3870e")
+region = Rect2(0, 0, 252, 231)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awt2v"]
+atlas = ExtResource("2_3870e")
+region = Rect2(504, 0, 252, 231)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umu7a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2cne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xi3ew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgmm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awt2v")
+}],
+"loop": 1,
+"name": &"float",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vg0k0"]
+radius = 25.0
+
+[node name="ShadowWraith" type="Area2D" unique_id=951068612 groups=["Traps"]]
+collision_mask = 0
+script = ExtResource("1_rs0rr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1352509829]
+scale = Vector2(0.32, 0.32)
+sprite_frames = SubResource("SpriteFrames_umu7a")
+animation = &"float"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=761075975]
+shape = SubResource("CircleShape2D_vg0k0")

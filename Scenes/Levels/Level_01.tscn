@@ -1,0 +1,191 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="1_oqkjg"]
+[ext_resource type="PackedScene" path="res://Scenes/Backgrounds/BG_Level1.tscn" id="2_gw1is"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/player.tscn" id="2_pay8t"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Coin.tscn" id="3_rrh80"]
+[ext_resource type="TileSet" path="res://Assets/Dream/Tiles/dream_tileset.tres" id="6_3cagf"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Enemy.tscn" id="11_1bssr"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/GameUI.tscn" id="hud"]
+[ext_resource type="Script" path="res://Scripts/GameLevel.gd" id="level_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5a160"]
+size = Vector2(322, 190)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vjlm"]
+size = Vector2(322, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bssr"]
+size = Vector2(58, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aksfc"]
+size = Vector2(190, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5pmb1"]
+size = Vector2(319, 114)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7ntp"]
+size = Vector2(77.5, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xpj05"]
+size = Vector2(120, 38)
+
+[node name="Level_01" type="Node2D" unique_id=250055998]
+script = ExtResource("level_script")
+level_number = 1
+
+[node name="Background" parent="." unique_id=281169630 instance=ExtResource("2_gw1is")]
+
+[node name="LevelFinishDoor" parent="." unique_id=1298159857 instance=ExtResource("1_oqkjg")]
+z_index = 1
+position = Vector2(3488.0002, 269)
+scale = Vector2(1.5, 1.5)
+
+[node name="Player" parent="." unique_id=382966345 instance=ExtResource("2_pay8t")]
+z_index = 1
+position = Vector2(150, 318)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=196397238]
+position = Vector2(16, 36)
+limit_left = 0
+limit_right = 3650
+limit_bottom = 705
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Coins" type="Node2D" parent="." unique_id=256775902]
+
+[node name="Coin4" parent="Coins" unique_id=115814723 instance=ExtResource("3_rrh80")]
+position = Vector2(1054, 405)
+
+[node name="Coin" parent="Coins" unique_id=881854544 instance=ExtResource("3_rrh80")]
+position = Vector2(672, 406)
+
+[node name="Coin2" parent="Coins" unique_id=60982645 instance=ExtResource("3_rrh80")]
+position = Vector2(448, 284)
+
+[node name="Coin5" parent="Coins" unique_id=184184084 instance=ExtResource("3_rrh80")]
+position = Vector2(1376, -40)
+
+[node name="Coin6" parent="Coins" unique_id=23953729 instance=ExtResource("3_rrh80")]
+position = Vector2(2016, 284)
+
+[node name="Coin7" parent="Coins" unique_id=759093901 instance=ExtResource("3_rrh80")]
+position = Vector2(2561, 347)
+
+[node name="Coin8" parent="Coins" unique_id=515843592 instance=ExtResource("3_rrh80")]
+position = Vector2(3471, 95)
+
+[node name="Coin9" parent="Coins" unique_id=496702719 instance=ExtResource("3_rrh80")]
+position = Vector2(2914, 533)
+
+[node name="Level" type="Node2D" parent="." unique_id=1790261152]
+
+[node name="SpawnPoint" type="Marker2D" parent="Level" unique_id=1591847469]
+unique_name_in_owner = true
+position = Vector2(174, 383)
+
+[node name="TrapAera" type="Area2D" parent="Level" unique_id=793134354 groups=["Traps"]]
+position = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TrapAera" unique_id=1224266675]
+position = Vector2(481, 544)
+shape = SubResource("RectangleShape2D_5a160")
+
+[node name="TrapAera2" type="Area2D" parent="Level" unique_id=1215201435 groups=["Traps"]]
+position = Vector2(767, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TrapAera2" unique_id=2135977459]
+position = Vector2(481, 609)
+shape = SubResource("RectangleShape2D_5vjlm")
+
+[node name="TrapAera3" type="Area2D" parent="Level" unique_id=1048588499 groups=["Traps"]]
+position = Vector2(897, -318)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TrapAera3" unique_id=1221725773]
+position = Vector2(349, 619)
+shape = SubResource("RectangleShape2D_1bssr")
+
+[node name="TrapAera4" type="Area2D" parent="Level" unique_id=1373235362 groups=["Traps"]]
+position = Vector2(1726, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TrapAera4" unique_id=1139126871]
+position = Vector2(415, 618.5)
+shape = SubResource("RectangleShape2D_aksfc")
+
+[node name="TrapAera5" type="Area2D" parent="Level" unique_id=1834854349 groups=["Traps"]]
+position = Vector2(2113, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TrapAera5" unique_id=1710563687]
+position = Vector2(479.5, 582)
+shape = SubResource("RectangleShape2D_5pmb1")
+
+[node name="TrapAera6" type="Area2D" parent="Level" unique_id=1588636073 groups=["Traps"]]
+position = Vector2(1530, 294)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TrapAera6" unique_id=1129699650]
+position = Vector2(-541, 311)
+shape = SubResource("RectangleShape2D_i7ntp")
+
+[node name="TrapAera7" type="Area2D" parent="Level" unique_id=688280383 groups=["Traps"]]
+position = Vector2(2619, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TrapAera7" unique_id=21718131]
+position = Vector2(389, 621)
+shape = SubResource("RectangleShape2D_xpj05")
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=274816197]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAACAAAAAAAEAAoAAAACAAIAAAADAAoAAAAAAAAAAAACAAoAAAAAAAIAAAABAAoAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAIAAAANAAoAAAAAAAAAAAAOAAoAAAABAAAAAAAPAAoAAAABAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAFAAIAAAASAAoAAAABAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAAFAAoAAAADAAIAAAAGAAoAAAABAAAAAAAHAAoAAAADAAIAAAAIAAoAAAABAAAAAAAJAAoAAAABAAAAAAD//woAAAAAAAAAAAD//wkAAAAAAAAAAAD//wgAAAACAAIAAAD//wcAAAAAAAAAAAD//wYAAAACAAAAAAD//wUAAAACAAAAAAD//wQAAAACAAAAAAD//wMAAAACAAAAAAD//wIAAAACAAAAAAD//wEAAAACAAAAAAD//wAAAAADAAAAAAAEAAgAAAACAAAAAAADAAgAAAAAAAAAAAAEAAcAAAADAAAAAAADAAcAAAAFAAIAAAACAAcAAAAEAAIAAAABAAcAAAAFAAIAAAAAAAcAAAABAAAAAAANAAkAAAACAAAAAAAMAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAKAAcAAAABAAEAAAAKAAgAAAAAAAEAAAAKAAkAAAAAAAEAAAALAAcAAAAEAAIAAAALAAgAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAATAAoAAAAEAAIAAAAUAAoAAAABAAAAAAAVAAoAAAAFAAIAAAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAAYAAoAAAAAAAAAAAAZAAoAAAABAAIAAAAXAAkAAAAAAAAAAAAYAAkAAAAAAAAAAAAZAAkAAAAAAAAAAAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAgAAAAAAAAAAAAaAAoAAAAAAAAAAAAbAAoAAAAAAAAAAAAcAAoAAAAEAAIAAAAdAAoAAAABAAAAAAAeAAoAAAADAAIAAAAaAAgAAAABAAIAAAAaAAkAAAAAAAAAAAAZAAcAAAAAAAAAAAAYAAcAAAAAAAAAAAAXAAcAAAAAAAAAAAAaAAcAAAAAAAIAAAAMAAYAAAAAAAEAAAAGAAUAAAAFAAEAAAAHAAUAAAAHAAAAAAAMAAUAAAAAAAEAAAANAAUAAAACAAAAAAANAAYAAAACAAAAAAANAAcAAAACAAAAAAANAAgAAAACAAAAAAAMAAQAAAABAAEAAAANAAQAAAABAAAAAAAOAAQAAAAHAAAAAAAQAAcAAAADAAEAAAAQAAgAAAACAAEAAAASAAUAAAAFAAEAAAATAAUAAAAHAAAAAAAWAAYAAAABAAEAAAAXAAYAAAABAAAAAAAYAAYAAAACAAIAAAAYAAUAAAAAAAEAAAAWAAcAAAAAAAEAAAAWAAgAAAAAAAEAAAAWAAkAAAAAAAEAAAAZAAUAAAAAAAAAAAAaAAUAAAAAAAAAAAAYAAQAAAAAAAEAAAAZAAQAAAAAAAAAAAAYAAMAAAABAAEAAAAZAAMAAAAAAAAAAAAZAAIAAAABAAEAAAAaAAIAAAADAAAAAAAaAAMAAAACAAAAAAAaAAQAAAAAAAAAAAAZAAYAAAAAAAAAAAAaAAYAAAAAAAAAAAAVAAAAAAAFAAEAAAAWAAAAAAAFAAAAAAAXAAAAAAAHAAAAAAAQAAkAAAACAAEAAAAbAAQAAAADAAAAAAAbAAUAAAACAAAAAAAbAAYAAAAAAAAAAAAbAAcAAAACAAAAAAAbAAgAAAACAAAAAAAbAAkAAAACAAAAAAAiAAoAAAABAAAAAAAhAAoAAAABAAAAAAAgAAoAAAABAAAAAAAjAAoAAAADAAIAAAAfAAoAAAABAAAAAAAfAAUAAAAHAAEAAAAhAAcAAAAFAAEAAAAiAAcAAAAHAAAAAAAkAAQAAAABAAEAAAAlAAQAAAADAAAAAAAqAAoAAAABAAAAAAApAAoAAAAEAAIAAAAoAAoAAAABAAAAAAAnAAoAAAABAAAAAAAmAAoAAAABAAAAAAAlAAoAAAAAAAAAAAAkAAoAAAAAAAAAAAAkAAkAAAAAAAEAAAAkAAgAAAAAAAEAAAAkAAcAAAAAAAEAAAAkAAYAAAAAAAEAAAAkAAUAAAAAAAEAAAAlAAUAAAACAAAAAAAlAAYAAAACAAAAAAAlAAcAAAACAAAAAAAlAAgAAAACAAAAAAAlAAkAAAACAAAAAAArAAoAAAAAAAAAAAAsAAoAAAAAAAAAAAAtAAoAAAABAAAAAAArAAkAAAAAAAEAAAArAAgAAAAAAAEAAAArAAcAAAAAAAEAAAArAAYAAAAAAAEAAAArAAUAAAABAAEAAAAsAAUAAAADAAAAAAAsAAYAAAACAAAAAAAsAAcAAAACAAAAAAAsAAgAAAACAAAAAAAsAAkAAAACAAAAAAAtAAQAAAAEAAEAAAAtAAMAAAAAAAEAAAAtAAIAAAABAAEAAAAuAAIAAAAFAAIAAAAvAAIAAAADAAAAAAAuAAMAAAAAAAIAAAAuAAQAAAAEAAAAAAAvAAQAAAAGAAAAAAAvAAMAAAACAAAAAAAxAAIAAAABAAEAAAAyAAIAAAAFAAAAAAAxAAMAAAAGAAEAAAAuAAoAAAABAAAAAAAvAAoAAAADAAIAAAAwAAoAAAABAAAAAAAxAAoAAAABAAAAAAAyAAoAAAABAAAAAAAzAAoAAAABAAAAAAA0AAoAAAAEAAIAAAA1AAoAAAAAAAAAAAA2AAoAAAAAAAAAAAA1AAkAAAAAAAEAAAA2AAkAAAAAAAAAAAA3AAoAAAAAAAAAAAA3AAkAAAAAAAAAAAA3AAgAAAAAAAAAAAA3AAcAAAACAAIAAAA3AAYAAAAAAAAAAAA3AAUAAAAFAAIAAAA2AAUAAAABAAAAAAA1AAUAAAABAAEAAAA1AAYAAAAAAAEAAAA1AAcAAAAAAAEAAAA1AAgAAAAAAAEAAAA2AAgAAAAAAAAAAAA2AAcAAAACAAIAAAA2AAYAAAAAAAAAAAA4AAYAAAAAAAAAAAA4AAcAAAAAAAAAAAA4AAgAAAAAAAAAAAA4AAkAAAAAAAAAAAA4AAoAAAAAAAAAAAA4AAUAAAABAAAAAAAcAAYAAAAHAAAAAAAnAAYAAAAFAAEAAAAoAAYAAAAHAAAAAAAzAAIAAAAGAAIAAAA0AAIAAAAFAAAAAAA1AAIAAAAFAAAAAAA2AAIAAAAFAAAAAAA3AAIAAAAGAAIAAAA4AAIAAAAFAAAAAAALAAYAAAAAAAQAAAAIAAcAAAAAAAMAAAAJAAcAAAAAAAMAAAAFAAgAAAABAAMAAAAGAAgAAAABAAMAAAAHAAgAAAABAAMAAAAIAAgAAAABAAMAAAAJAAgAAAABAAMAAAAFAAcAAAAAAAMAAAAGAAcAAAAAAAMAAAAHAAcAAAAAAAMAAAATAAQAAAACAAMAAAAXAAUAAAABAAQAAAAVAAkAAAAAAAMAAAAUAAkAAAAAAAMAAAATAAkAAAAAAAMAAAASAAkAAAAAAAMAAAARAAkAAAAAAAMAAAAfAAIAAAAAAAQAAAAgAAIAAAAAAAQAAAAhAAIAAAAAAAQAAAAiAAIAAAAAAAQAAAAjAAIAAAAAAAQAAAAjAAMAAAAAAAQAAAAjAAQAAAAAAAQAAAAjAAUAAAAAAAQAAAAjAAYAAAAAAAQAAAAjAAcAAAAAAAQAAAAjAAgAAAAAAAQAAAAjAAkAAAAAAAQAAAAeAAkAAAABAAQAAAAfAAkAAAABAAQAAAAeAAQAAAAAAAQAAAAeAAMAAAAAAAQAAAAeAAIAAAAAAAQAAAAdAAkAAAABAAQAAAAmAAkAAAABAAMAAAAnAAkAAAABAAMAAAAoAAkAAAABAAMAAAApAAkAAAABAAMAAAAqAAkAAAABAAMAAAAmAAgAAAAAAAMAAAAnAAgAAAAAAAMAAAAoAAgAAAAAAAMAAAApAAgAAAAAAAMAAAAqAAgAAAAAAAMAAAAzAAkAAAABAAQAAAA0AAkAAAABAAQAAAA0AAcAAAABAAQAAAA0AAgAAAABAAQAAAAzAAgAAAABAAQAAAAuAAkAAAACAAMAAAAvAAkAAAACAAMAAAAgAAkAAAACAAMAAAAiAAkAAAACAAMAAAAdAAgAAAABAAQAAAAuAAEAAAACAAQAAAAsAAQAAAACAAQAAAAJAAkAAAABAAMAAAAIAAkAAAABAAMAAAAHAAkAAAABAAMAAAAGAAkAAAABAAMAAAAFAAkAAAABAAMAAAAhAAkAAAACAAMAAAA=")
+tile_set = ExtResource("6_3cagf")
+
+[node name="Decor" type="TileMapLayer" parent="Level" unique_id=1811408932]
+z_index = -1
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAYAAAAEAAMAAAAOAAgAAAAFAAQAAAAOAAkAAAAGAAQAAAAOAAMAAAAEAAMAAAAQAAYAAAAEAAMAAAASAAQAAAAGAAMAAAAaAAEAAAAEAAMAAAAWAAUAAAAEAAMAAAAcAAkAAAAEAAMAAAAiAAYAAAAEAAMAAAAeAAEAAAAGAAMAAAAfAAEAAAAGAAMAAAAgAAEAAAAGAAMAAAAhAAEAAAAGAAMAAAAiAAEAAAAGAAMAAAAjAAEAAAAGAAMAAAAwAAIAAAAHAAMAAAAwAAMAAAAHAAMAAAAwAAQAAAAHAAMAAAAwAAUAAAAHAAMAAAAtAAkAAAAEAAMAAAA0AAYAAAAEAAMAAAAtAAEAAAAEAAMAAAArAAQAAAAEAAMAAAA4AAAAAAADAAQAAAA4AAEAAAAEAAQAAAA=")
+tile_set = ExtResource("6_3cagf")
+
+[node name="Traps" type="TileMapLayer" parent="Level" unique_id=1000695476 groups=["Traps"]]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAPAAkAAAADAAMAAAA=")
+tile_set = ExtResource("6_3cagf")
+
+[node name="Enemy" parent="." unique_id=2068885785 instance=ExtResource("11_1bssr")]
+position = Vector2(864, 271)
+
+[node name="GameUI" parent="." unique_id=62331055 instance=ExtResource("hud")]
+
+[node name="KeyHints" type="Node2D" parent="." unique_id=34284003]
+z_index = -2
+
+[node name="Hint0" type="Label" parent="KeyHints" unique_id=1108382760]
+offset_left = 46.0
+offset_top = 150.0
+offset_right = 46.0
+offset_bottom = 150.0
+theme_type_variation = &"Small"
+text = "A  D   veya   ←  →    yürü"
+
+[node name="Hint1" type="Label" parent="KeyHints" unique_id=1792859180]
+offset_left = 46.0
+offset_top = 180.0
+offset_right = 46.0
+offset_bottom = 180.0
+theme_type_variation = &"Small"
+text = "Boşluk    zıpla  ·  havada bir daha bas: çift zıpla"
+
+[node name="Hint2" type="Label" parent="KeyHints" unique_id=676848558]
+offset_left = 46.0
+offset_top = 210.0
+offset_right = 46.0
+offset_bottom = 210.0
+theme_type_variation = &"Small"
+text = "R    baştan başla"

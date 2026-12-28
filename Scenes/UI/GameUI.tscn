@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/GameUI.gd" id="1_4284l"]
+[ext_resource type="Script" path="res://Scripts/UI/InkPanel.gd" id="2_sinwf"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Collectibles/teddy.png" id="3_5x6t4"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/MPLUSRounded/MPLUSRounded1c-ExtraBold.ttf" id="4_x82rw"]
+[ext_resource type="Script" path="res://Scripts/UI/InkButton.gd" id="5_ikj5o"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/LevelComplete.tscn" id="6_4efff"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/GameOver.tscn" id="7_78ss0"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/PauseMenu.tscn" id="8_s5b58"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l2rr8"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6cpl"]
+atlas = ExtResource("3_5x6t4")
+region = Rect2(0, 0, 198, 216)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_axkg8"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[node name="GameUI" type="CanvasLayer" unique_id=1640924014]
+layer = 10
+script = ExtResource("1_4284l")
+
+[node name="Hud" type="Control" parent="." unique_id=1827687056]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Counter" type="PanelContainer" parent="Hud" unique_id=1104514914]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 16.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_l2rr8")
+script = ExtResource("2_sinwf")
+fill = Color(0.047, 0.043, 0.055, 0.78)
+line = Color(0.46666667, 0.45882353, 0.49803922, 1)
+radius = 20.0
+line_width = 2.2
+padding = Vector2(16, 7)
+
+[node name="Row" type="HBoxContainer" parent="Hud/Counter" unique_id=1489856677]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Teddy" type="TextureRect" parent="Hud/Counter/Row" unique_id=526885446]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 37)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k6cpl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="Hud/Counter/Row" unique_id=1754371782]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x82rw")
+theme_override_font_sizes/font_size = 22
+text = "0 / 8"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Hud/Counter/Row" unique_id=1851594130]
+custom_minimum_size = Vector2(2, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.33333334, 0.3254902, 0.36078432, 1)
+
+[node name="Chapter" type="Label" parent="Hud/Counter/Row" unique_id=1504171842]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Small"
+text = "Bölüm 1"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="Hud" unique_id=22494315]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 46)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = 62.0
+size_flags_horizontal = 4
+tooltip_text = "Duraklat (Esc)"
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "II"
+script = ExtResource("5_ikj5o")
+
+[node name="TitleCard" type="VBoxContainer" parent="." unique_id=376316067]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_top = 0.2
+anchor_right = 1.0
+anchor_bottom = 0.2
+offset_bottom = 90.0
+mouse_filter = 2
+
+[node name="CardChapter" type="Label" parent="TitleCard" unique_id=1145275452]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Overline"
+text = "BÖLÜM 1"
+horizontal_alignment = 1
+
+[node name="CardTitle" type="Label" parent="TitleCard" unique_id=897899637]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Rüyaya Giriş"
+horizontal_alignment = 1
+
+[node name="MessagePanel" type="CenterContainer" parent="." unique_id=1963920199]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 74.0
+offset_bottom = 126.0
+mouse_filter = 2
+
+[node name="Bubble" type="PanelContainer" parent="MessagePanel" unique_id=1424274851]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_axkg8")
+script = ExtResource("2_sinwf")
+radius = 20.0
+padding = Vector2(24, 10)
+
+[node name="Message" type="Label" parent="MessagePanel/Bubble" unique_id=1627900538]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3 ayıcık daha seni bekliyor"
+horizontal_alignment = 1
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=427970996]
+wait_time = 2.2
+one_shot = true
+
+[node name="LevelComplete" parent="." unique_id=1840389677 instance=ExtResource("6_4efff")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+
+[node name="GameOver" parent="." unique_id=291057796 instance=ExtResource("7_78ss0")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+
+[node name="PauseMenu" parent="." unique_id=560123939 instance=ExtResource("8_s5b58")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timeout"]

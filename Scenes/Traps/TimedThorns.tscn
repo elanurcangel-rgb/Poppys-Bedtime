@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Traps/TimedThorns.gd" id="1_ppm67"]
+[ext_resource type="Texture2D" path="res://Assets/Dream/Traps/thorns.png" id="2_laxya"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibm14"]
+size = Vector2(62, 34)
+
+[node name="TimedThorns" type="Area2D" unique_id=1517439767 groups=["Traps"]]
+z_index = -1
+collision_mask = 0
+script = ExtResource("1_ppm67")
+
+[node name="Art" type="Node2D" parent="." unique_id=2117079168]
+
+[node name="Sprite2D" type="Sprite2D" parent="Art" unique_id=1892175619]
+position = Vector2(0, -30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_laxya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=920843507]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_ibm14")
